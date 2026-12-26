@@ -99,6 +99,7 @@ items, err := ocpi230http.DecodeList[types.Location](response.Data)
 items[3].Err                                           // the faults of item 3
 
 data, err := ocpi230http.Encode(location)
+data, err := ocpi230http.EncodeList(locations)
 ```
 
 - `Response` keeps `data` as raw JSON, because its type depends on the request.
@@ -258,7 +259,7 @@ Each task ends with `make check`, the godoc, `doc.go`, the README and a line in
   base type, and `UnknownField`.
   Tests: the table of [How a field is read](#how-a-field-is-read); all faults at
   once.
-- [ ] **7. Response format.** `Response`, `ParseResponse`, `ErrInvalidJSON`,
+- [x] **7. Response format.** `Response`, `ParseResponse`, `ErrInvalidJSON`,
   `Decode`, `DecodeList` and `Encode`. Fuzz.
 - [ ] **8. Versions.** The three classes and three enums, with their JSON.
 - [ ] **9. Credentials.** The two classes, with the JSON of `BusinessDetails`
