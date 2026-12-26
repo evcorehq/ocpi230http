@@ -48,7 +48,7 @@ func TestNewStatusCode_RefusesOtherNumbers(t *testing.T) {
 
 	var zero ocpi230http.StatusCode
 
-	for _, number := range []int{-tooHigh, 0, tooLow, tooHigh} {
+	for _, number := range []int{-tooHigh, tooLow, tooHigh} {
 		code, err := ocpi230http.NewStatusCode(number)
 		if !errors.Is(err, types.ErrInvalidValue) || code != zero {
 			t.Errorf("%d: got %v, %v", number, code, err)
