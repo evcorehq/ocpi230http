@@ -252,7 +252,7 @@ Each task ends with `make check`, the godoc, `doc.go`, the README and a line in
 - [x] **4. Message IDs and routing headers.**
   Tests: each header missing; half a pair; a header that is present twice.
   Fuzz.
-- [ ] **5. Status codes and pagination.**
+- [x] **5. Status codes and pagination.**
   Tests: the examples of the spec; inputs 2, 3 and 5 above. Fuzz.
 - [ ] **6. JSON reader and writer.** The functions for each cardinality and each
   base type, and `UnknownField`.

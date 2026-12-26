@@ -33,6 +33,8 @@
 //
 // [ParsePageRequest] reads the dates, the offset and the limit of a GET request
 // for a list. [PageRequest.NextURL] gives the URL of the next page.
+// [ParsePageResponse] reads the link to that page and the two counts from the
+// response, and [PageResponse.Write] writes them.
 //
 // # Errors
 //
