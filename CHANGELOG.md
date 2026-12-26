@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-12-26
+
 The JSON of the Locations module. It needs `ocpi230types` v0.3.0.
 
 ### Features
@@ -56,4 +58,5 @@ and Credentials. It needs `ocpi230types` v0.1.0.
 - Add unchanged copies of the spec chapters and examples in `testdata/spec`.
 
 [Unreleased]: https://github.com/evcorehq/ocpi230http/compare/v0.1.0...HEAD
+[v0.2.0]: https://github.com/evcorehq/ocpi230http/releases/tag/v0.2.0
 [v0.1.0]: https://github.com/evcorehq/ocpi230http/releases/tag/v0.1.0
