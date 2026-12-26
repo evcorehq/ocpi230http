@@ -8,6 +8,11 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [v0.1.0] - 2026-12-26
+
+The first release: the headers, the pagination, the response format, Versions
+and Credentials. It needs `ocpi230types` v0.1.0.
+
 ### Features
 
 - Add `CredentialsToken`, which is never shown when it is printed or logged.
@@ -38,4 +43,5 @@ with the section names of Conventional Changelog. The project follows
   package. CI checks both.
 - Add unchanged copies of the spec chapters and examples in `testdata/spec`.
 
-[Unreleased]: https://github.com/evcorehq/ocpi230http/commits/main
+[Unreleased]: https://github.com/evcorehq/ocpi230http/compare/v0.1.0...HEAD
+[v0.1.0]: https://github.com/evcorehq/ocpi230http/releases/tag/v0.1.0
