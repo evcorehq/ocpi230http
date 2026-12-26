@@ -41,7 +41,7 @@ func inField(field string, err error) error {
 
 	for i, inner := range found {
 		moved := *inner
-		moved.Field = strings.TrimSuffix(field+"."+inner.Field, ".")
+		moved.Field = joinPath(field, inner.Field)
 		errs[i] = &moved
 	}
 
