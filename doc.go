@@ -23,6 +23,12 @@
 // [ParseRouting] reads the four OCPI-to and OCPI-from headers as two [Party]
 // values, and [Routing.Write] writes them. A pair that is missing is nil.
 //
+// # Status codes
+//
+// A [StatusCode] is the OCPI result of a request, for example
+// [StatusCodeSuccess]. It is not the HTTP status code. [NewStatusCode] also
+// accepts the custom codes of each range.
+//
 // # Errors
 //
 // A function returns a [*types.ValidationError] of ocpi230types for a value

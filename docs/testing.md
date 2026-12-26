@@ -222,8 +222,8 @@ the same commands. Run `make check` before pushing.
 
 - Category: shared platform code. Coverage floor: 90%.
 - Levels: unit and functional tests. The functional tests read the copies of
-  the spec in `testdata/spec`. There is none yet: the
-  [plan](plans/transport-library.md) adds them.
+  the spec in `testdata/spec`. `TestStatusCodes_MatchTheSpec` compares the codes
+  with their tables. The [plan](plans/transport-library.md) adds the others.
 - Fuzz targets: `FuzzParseAuthorization`, `FuzzParseMessageIDs` and
   `FuzzParseRouting`. Each parser of a header, of a query or of a body owes one.
 - Named hot paths: the reading of the `Authorization` header
