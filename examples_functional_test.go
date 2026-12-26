@@ -17,6 +17,10 @@ import (
 func TestExamples_Objects(t *testing.T) {
 	t.Parallel()
 
+	checkExample[ocpi230http.Credentials](t, "credentials_example")
+	checkExample[ocpi230http.Credentials](t, "credentials_example2")
+	checkExample[ocpi230http.Credentials](t, "credentials_example3")
+	checkExample[ocpi230http.Credentials](t, "credentials_example4")
 	checkExample[ocpi230http.VersionDetails](t, "version_details_example")
 	checkExample[ocpi230http.VersionDetails](t, "version_details_example2")
 }

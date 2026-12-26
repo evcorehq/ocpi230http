@@ -22,6 +22,7 @@ with the section names of Conventional Changelog. The project follows
 - Add `Decode`, `DecodeList`, `Encode` and `EncodeList`, for the JSON of an
   object.
 - Add `Version`, `VersionDetails` and `Endpoint`.
+- Add `Credentials` and `CredentialsRole`.
 - Add `UnknownField`, for the JSON fields that the spec does not name.
 
 ### Documentation

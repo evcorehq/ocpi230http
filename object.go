@@ -4,7 +4,7 @@ import "encoding/json"
 
 // Object lists the classes that [Decode] and [Encode] can read and write.
 type Object interface {
-	Version | VersionDetails
+	Credentials | Version | VersionDetails
 }
 
 // Decoded is an object that [Decode] has read.
@@ -34,6 +34,7 @@ type codec[T any] struct {
 // codecs returns the codec of each class in [Object].
 func codecs() []any {
 	return []any{
+		codec[Credentials]{read: readCredentials, write: writeCredentials},
 		codec[Version]{read: readVersion, write: writeVersion},
 		codec[VersionDetails]{
 			read: readVersionDetails, write: writeVersionDetails,

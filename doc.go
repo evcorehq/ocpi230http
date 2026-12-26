@@ -58,6 +58,12 @@
 // The version information endpoint returns a list of [Version], and the version
 // details endpoint returns one [VersionDetails].
 //
+// # Credentials
+//
+// [Credentials] is what a platform sends to register, with a [CredentialsRole]
+// for each role of each party. Printing it does not show the token, but the
+// text that [Encode] returns holds it.
+//
 // # Errors
 //
 // A function returns a [*types.ValidationError] of ocpi230types for a value
