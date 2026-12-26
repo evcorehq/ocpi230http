@@ -122,7 +122,8 @@ func TestReadInt(t *testing.T) {
 
 	checkRead(
 		t, readInt, `-20`, want,
-		`1.5`, `1e2`, `"2"`, jsonNull, emptyObject, `[]`, `99999999999999999999`,
+		`1.5`, `1e2`, `"2"`, jsonNull, emptyObject, `[]`,
+		`99999999999999999999`,
 	)
 }
 
