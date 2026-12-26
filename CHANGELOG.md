@@ -21,7 +21,7 @@ with the section names of Conventional Changelog. The project follows
 - Add the enums `ModuleID`, `VersionNumber` and `InterfaceRole`.
 - Add `Decode`, `DecodeList`, `Encode` and `EncodeList`, for the JSON of an
   object.
-- Add `Version`.
+- Add `Version`, `VersionDetails` and `Endpoint`.
 - Add `UnknownField`, for the JSON fields that the spec does not name.
 
 ### Documentation

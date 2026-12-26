@@ -225,11 +225,11 @@ the same commands. Run `make check` before pushing.
   the spec in `testdata/spec`. `TestStatusCodes_MatchTheSpec` and
   `TestVersionEnums_MatchTheSpec` compare the constants with their tables. The
   [plan](plans/transport-library.md) adds the others.
-- Fuzz targets: `FuzzAppendText`, `FuzzParseAuthorization`,
+- Fuzz targets: `FuzzAppendText`, `FuzzDecode`, `FuzzParseAuthorization`,
   `FuzzParseMessageIDs`, `FuzzParsePageRequest`, `FuzzParsePageResponse`,
   `FuzzParseResponse` and `FuzzParseRouting`. Each parser of a
   header, of a query or of a body owes one.
 - Named hot paths: the reading of the `Authorization` header
-  (`BenchmarkParseAuthorization`). The [plan](plans/transport-library.md#speed)
-  adds the reading of a response and of a Location.
+  (`BenchmarkParseAuthorization`) and of a response (`BenchmarkResponse`). The
+  [plan](plans/transport-library.md#speed) adds the reading of a Location.
 - Database: none, so no `testdb` and no obligations registry.

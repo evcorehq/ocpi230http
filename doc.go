@@ -55,7 +55,8 @@
 // [ModuleID] and [VersionNumber] are open: they accept a value that the spec
 // does not list, and IsKnown tells it apart. [InterfaceRole] is closed.
 //
-// The version information endpoint returns a list of [Version].
+// The version information endpoint returns a list of [Version], and the version
+// details endpoint returns one [VersionDetails].
 //
 // # Errors
 //

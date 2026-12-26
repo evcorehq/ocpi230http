@@ -261,7 +261,7 @@ Each task ends with `make check`, the godoc, `doc.go`, the README and a line in
   once.
 - [x] **7. Response format.** `Response`, `ParseResponse`, `ErrInvalidJSON`,
   `Decode`, `DecodeList` and `Encode`. Fuzz.
-- [ ] **8. Versions.** The three classes and three enums, with their JSON.
+- [x] **8. Versions.** The three classes and three enums, with their JSON.
 - [ ] **9. Credentials.** The two classes, with the JSON of `BusinessDetails`
   and `Image`. Run the four examples.
 

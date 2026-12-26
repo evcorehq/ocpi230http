@@ -29,12 +29,12 @@ type sample struct {
 	inner  *sample
 }
 
-// newSample refuses an empty list of flags, as the constructor of a class does
-// for the cardinality "+".
+// newSample refuses fewer flags than counts, as the constructor of a class does
+// for a rule between fields.
 func newSample(fields sample) (sample, error) {
-	if len(fields.flags) == noItems {
+	if len(fields.flags) < len(fields.counts) {
 		return fields, refused(
-			flagsField, "boolean", "", "at least one", sampleSection,
+			flagsField, "boolean", "", "one for each count", sampleSection,
 		)
 	}
 
@@ -111,6 +111,7 @@ func TestDecoder_EmptyFields(t *testing.T) {
 		`{"name":"a","flags":[]}`:                   {flagsField},
 		valid + `,"inner":{"name":"b"}}`:            {innerFlags},
 		valid + `,"inner":{"name":"b","flags":[]}}`: {innerFlags},
+		valid + `,"counts":[1,2]}`:                  {flagsField},
 	} {
 		_, dec := decodeSample(text)
 
