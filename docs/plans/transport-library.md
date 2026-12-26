@@ -1,6 +1,6 @@
 # Plan: the OCPI 2.3.0 transport library
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-26
 
 **Goal:** read and write everything that OCPI 2.3.0 Edition 2 puts around and
@@ -19,14 +19,14 @@ refused. A test finds every field of the spec's tables in the JSON code.
 `v2.3.0-ed2`, commit `32a74ae`: the chapters Transport and format, Status
 codes, Versions and Credentials, and the cardinality table of Terminology.
 
-## Decisions to confirm
+## Decisions
 
-Already decided: the JSON code lives here, not in `ocpi230types`, and so do the
+The maintainer confirmed P1 to P6 on 2026-12-26. Decided before: the JSON code lives here, not in `ocpi230types`, and so do the
 classes of Versions and Credentials
 ([plan of the types library](https://github.com/evcorehq/ocpi230types/blob/main/docs/plans/types-library.md),
-P1 and P5). These are open:
+P1 and P5).
 
-| # | Question | Proposal | Reason |
+| # | Question | Decision | Reason |
 | --- | --- | --- | --- |
 | P1 | Does the library send or serve HTTP? | No. It turns headers and bytes into checked values and back. It uses `net/http` only for `http.Header` | The gateway, the core and the SDK each have their own client and server. `ocpp21j` has no network code either |
 | P2 | JSON fields that the spec does not name | Accept them, and return them next to the object with their path and value. Never write them | The spec forbids refusing them. The caller can store or log them. Dropping them in silence would hide data loss |
@@ -70,7 +70,7 @@ fields and only exist through a constructor:
 | B | One reader that finds the fields and constructors with `reflect` | Little code | A mismatch shows up at run time. Each constructor still needs an entry in a table |
 | C | Structs with JSON tags, read by `encoding/json`, then given to the constructors | The fastest to write | `encoding/json` reports one type error per call, takes `STATUS_CODE` for `status_code`, and drops unknown fields in silence, which rules out P2 |
 
-**Proposal: A.** `ocpp21j` uses it for 181 payloads. Two differences:
+**Decision: A.** `ocpp21j` uses it for 181 payloads. Two differences:
 
 - The generator of `ocpp21j` is not in its repository. Here it is, because
   `ocpi230types` still grows by two releases.
