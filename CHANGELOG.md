@@ -8,6 +8,11 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Build System
+
+- Add `make generate`, which writes the JSON code of the classes of
+  `ocpi230types`.
+
 ## [v0.1.0] - 2026-12-26
 
 The first release: the headers, the pagination, the response format, Versions

@@ -75,8 +75,10 @@ fields and only exist through a constructor:
 
 - The generator of `ocpp21j` is not in its repository. Here it is, because
   `ocpi230types` still grows by two releases.
-- It needs only the Go types. The types plan fixes that `supplier_name` is
-  `SupplierName`, that a pointer is `?` and that a slice is `*` or `+`.
+- It needs only the source of `ocpi230types`. The types plan fixes that
+  `supplier_name` is `SupplierName`, that a pointer is `?` and that a slice is
+  `*` or `+`. The comment of each field gives the name in the JSON text and
+  tells `*` from `+`, so the generator reads both and stops if they disagree.
 
 `encoding/json/v2` could read in one pass, but it is not available in Go 1.26,
 the minimum version of the engine. The choice of package stays inside the
@@ -267,8 +269,8 @@ Each task ends with `make check`, the godoc, `doc.go`, the README and a line in
 
 ### Release v0.2.0: Locations, for M4
 
-- [ ] **10. Generator.** It reads the types with `go/types` and writes the JSON
-  code. `make generate` runs it, and CI checks that nothing changes. It
+- [x] **10. Generator.** It reads the source with `go/doc` and writes the JSON
+  code. `make generate` runs it, and a test checks that nothing changes. It
   replaces the two classes written by hand in task 9.
 - [ ] **11. Types chapter and Locations.** Run every Location example. Add the
   two benchmarks.

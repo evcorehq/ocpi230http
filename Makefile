@@ -33,6 +33,9 @@ build: ## Compile every package, and every command under ./cmd into bin/.
 	@go build ./...
 	@if [ -d cmd ]; then mkdir -p bin && go build -o bin/ ./cmd/...; fi
 
+generate: ## Write the generated code again (go generate). A test fails if it is out of date.
+	@go generate ./...
+
 ##@ Testing (docs/testing.md)
 test: test-coverage test-fuzz test-e2e ## Every level but bench: the coverage run, the fuzzers, then end-to-end.
 
@@ -142,4 +145,4 @@ pkgsite: ## Start a local pkgsite server to browse Go documentation interactivel
 	@nohup pkgsite -http=:8080 . > /dev/null 2>&1 &
 	@echo "pkgsite server started. Open http://localhost:8080/$(MODULE)"
 
-.PHONY: help build test check test-unit test-functional test-integration test-e2e test-race test-coverage test-coverage-html test-example test-fuzz test-bench test-scripts api-diff release-check lint lint-levels lint-md format pkgsite
+.PHONY: help build generate test check test-unit test-functional test-integration test-e2e test-race test-coverage test-coverage-html test-example test-fuzz test-bench test-scripts api-diff release-check lint lint-levels lint-md format pkgsite

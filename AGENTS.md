@@ -78,6 +78,7 @@ The `Makefile` is the same in every Go repository of the OCPI engine.
 | `make lint-levels` | The test-levels check alone (docs/testing.md section 4) |
 | `make lint-md` | markdownlint on every Markdown file. It fails on any finding |
 | `make format` | Format the code |
+| `make generate` | Write `classes_gen.go` again. A test fails if the file is out of date |
 | `make api-diff` | Exported API changes compared with `origin/main` |
 | `make release-check` | Exported API changes since the latest release, and the suggested next version |
 

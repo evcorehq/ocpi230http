@@ -12,6 +12,7 @@ import (
 )
 
 const (
+	nameField     = "name"
 	sampleSection = "Test"
 	flagsField    = "flags"
 	innerFlags    = "inner.flags"
