@@ -12,6 +12,7 @@ with the section names of Conventional Changelog. The project follows
 
 - Add `CredentialsToken`, which is never shown when it is printed or logged.
 - Add `ParseAuthorization` and `CredentialsToken.WriteAuthorization`.
+- Add `MessageIDs` and `ParseMessageIDs`.
 
 ### Documentation
 

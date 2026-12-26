@@ -36,10 +36,8 @@ const (
 //
 // Spec: OCPI 2.3.0 Edition 2, Transport and format, Authorization header.
 func ParseAuthorization(header http.Header) (CredentialsToken, error) {
-	const one = 1
-
 	values := header.Values(authorizationHeader)
-	if len(values) > one {
+	if len(values) > oneValue {
 		return CredentialsToken{}, refusedAuthorization(
 			strings.Join(values, ""), "the header must be present once",
 		)
