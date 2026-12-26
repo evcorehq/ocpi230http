@@ -21,8 +21,9 @@ codes, Versions and Credentials, and the cardinality table of Terminology.
 
 ## Decisions
 
-The maintainer confirmed P1 to P6 on 2026-12-26. Decided before: the JSON code lives here, not in `ocpi230types`, and so do the
-classes of Versions and Credentials
+The maintainer confirmed P1 to P6 on 2026-12-26. Decided before: the JSON code
+lives here, not in `ocpi230types`, and so do the classes of Versions and
+Credentials
 ([plan of the types library](https://github.com/evcorehq/ocpi230types/blob/main/docs/plans/types-library.md),
 P1 and P5).
 
@@ -240,7 +241,7 @@ Each task ends with `make check`, the godoc, `doc.go`, the README and a line in
 
 ### Release v0.1.0: what M2 and M3 need
 
-- [ ] **1. Tooling.** Copy the shared files from `ocpi230types`, with the MIT
+- [x] **1. Tooling.** Copy the shared files from `ocpi230types`, with the MIT
   license. Write the README and AGENTS.md.
   Check: `make check` passes on an empty package.
 - [ ] **2. Spec copies.** The four chapters, Terminology and their examples, in
