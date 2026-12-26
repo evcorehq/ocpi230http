@@ -279,8 +279,9 @@ Each task ends with `make check`, the godoc, `doc.go`, the README and a line in
 
 - [x] **12.** Tokens, Tariffs, Sessions, CDRs, Commands, Charging Profiles, Hub
   Client Info and Invoice Reconciliation, each when `ocpi230types` has it.
-- [ ] **13. Exit gate.** Every example of the spec, and every field of its
-  tables.
+- [x] **13. Exit gate.** Every example of the spec, and every field of its
+  tables. The names and the cardinalities of all 323 fields in the 55 classes
+  are those of the tables.
 
 Expect about 20 pull requests: 11 for v0.1.0, 5 for v0.2.0 and 4 for v0.3.0.
 
