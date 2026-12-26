@@ -44,9 +44,9 @@ type Party struct {
 func NewParty(fields PartyFields) (Party, error) {
 	err := errors.Join(
 		checkPartyField(
-			"country_code", countryCodeType, fields.CountryCode.Value(),
+			countryCodeField, countryCodeType, fields.CountryCode.Value(),
 		),
-		checkPartyField("party_id", partyIdType, fields.PartyId.Value()),
+		checkPartyField(partyIdField, partyIdType, fields.PartyId.Value()),
 	)
 	if err != nil {
 		return Party{}, err

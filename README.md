@@ -19,7 +19,7 @@ The [plan](docs/plans/transport-library.md) lists the work. [doc.go](doc.go)
 describes what exists today: the `Authorization` header, the
 message IDs, the routing headers, the status codes, the
 pagination, the response format, the JSON of an
-object and Versions.
+object, Versions and Credentials.
 
 | It will | It never does, and where that lives |
 | --- | --- |
