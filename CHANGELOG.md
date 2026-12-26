@@ -15,6 +15,7 @@ with the section names of Conventional Changelog. The project follows
 - Add `MessageIDs` and `ParseMessageIDs`.
 - Add `Party`, `Routing` and `ParseRouting`.
 - Add `StatusCode`, with the 14 codes of the spec, and `NewStatusCode`.
+- Add `PageRequest`, `ParsePageRequest` and `PageRequest.NextURL`.
 
 ### Documentation
 

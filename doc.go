@@ -29,6 +29,11 @@
 // [StatusCodeSuccess]. It is not the HTTP status code. [NewStatusCode] also
 // accepts the custom codes of each range.
 //
+// # Pages
+//
+// [ParsePageRequest] reads the dates, the offset and the limit of a GET request
+// for a list. [PageRequest.NextURL] gives the URL of the next page.
+//
 // # Errors
 //
 // A function returns a [*types.ValidationError] of ocpi230types for a value
