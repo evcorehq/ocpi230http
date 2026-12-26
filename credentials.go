@@ -15,6 +15,7 @@ const (
 	countryCodeField     = "country_code"
 
 	credentialsRoleSection = "Credentials, CredentialsRole class"
+	ciStringSection        = "Types, CiString"
 
 	// The lengths of the two parts of hub_party_id.
 	countryCodeLength = 2

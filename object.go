@@ -2,6 +2,8 @@ package ocpi230http
 
 import "encoding/json"
 
+//go:generate go run ./internal/gen/cmd
+
 // Object lists the classes that [Decode] and [Encode] can read and write.
 type Object interface {
 	Credentials | Version | VersionDetails

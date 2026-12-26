@@ -12,8 +12,6 @@ const (
 	identifierField       = "identifier"
 	urlField              = "url"
 	roleField             = "role"
-	urlType               = "URL"
-	urlSection            = "Types, URL"
 	versionSection        = "Versions module, Version class"
 	versionDetailsSection = "Versions module, Version details endpoint, Data"
 	endpointSection       = "Versions module, Endpoint class"
@@ -157,13 +155,4 @@ func readVersionNumber(
 	return textOf(
 		versionNumberType, versionNumberSection, ParseVersionNumber,
 	)(dec, path, raw)
-}
-
-// readURL reads a URL.
-func readURL(
-	dec *decoder,
-	path string,
-	raw json.RawMessage,
-) (types.URL, bool) {
-	return textOf(urlType, urlSection, types.NewURL)(dec, path, raw)
 }
