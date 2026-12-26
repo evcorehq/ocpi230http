@@ -17,7 +17,8 @@ connection: use it with any HTTP client or server.
 
 The [plan](docs/plans/transport-library.md) lists the work. [doc.go](doc.go)
 describes what exists today: the `Authorization` header, the
-message IDs, the routing headers and the status codes.
+message IDs, the routing headers, the status codes and the
+parameters of a page.
 
 | It will | It never does, and where that lives |
 | --- | --- |
