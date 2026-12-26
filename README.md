@@ -15,8 +15,8 @@
 The library turns headers and JSON into checked Go values, and back. It opens no
 connection: use it with any HTTP client or server.
 
-The package is empty today. The [plan](docs/plans/transport-library.md) lists the
-work.
+The [plan](docs/plans/transport-library.md) lists the work. [doc.go](doc.go)
+describes what exists today: the credentials token.
 
 | It will | It never does, and where that lives |
 | --- | --- |
@@ -35,7 +35,7 @@ the tag `v2.3.0-ed2`.
 
 | Module | Reason |
 | --- | --- |
-| [ocpi230types](https://github.com/evcorehq/ocpi230types) | The objects that the JSON code reads and writes. Added with the first code that needs it |
+| [ocpi230types](https://github.com/evcorehq/ocpi230types) | The objects that the JSON code reads and writes. Its errors are the errors of this library |
 
 Everything else is the Go standard library.
 

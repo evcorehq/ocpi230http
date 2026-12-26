@@ -2,6 +2,19 @@
 // and inside an HTTP message: the headers, the pagination, the response format,
 // the status codes, the JSON of each object, Versions and Credentials.
 //
-// The package is empty. The plan in docs/plans/transport-library.md lists the
-// work.
+// The package is in development. The plan in docs/plans/transport-library.md
+// lists the work.
+//
+// # Tokens
+//
+// A [CredentialsToken] is the secret that names the platform that calls.
+// Only [CredentialsToken.Value] returns the text: printing or logging a token
+// gives its length.
+//
+// # Errors
+//
+// A function returns a [*types.ValidationError] of ocpi230types for a value
+// that breaks a rule. It names the header or the field, the rule and the
+// section of the spec. The error text gives the length of the refused value,
+// never the value.
 package ocpi230http
