@@ -20,6 +20,7 @@ const (
 	energyMixField    = "energy_mix"
 	openingTimesField = "opening_times"
 	exceptionalHours  = "location_hours_opening_hours_with_exceptional_"
+	pageItems         = 100
 )
 
 func TestExamples_Locations(t *testing.T) {
@@ -196,6 +197,47 @@ func breakValues(value any, path string, check func(path string)) {
 			breakValues(right, inside, check)
 		}
 	default: // Any other value holds no values.
+	}
+}
+
+// BenchmarkLocation reads and writes the example of a Location.
+func BenchmarkLocation(b *testing.B) {
+	data := readExample(b, locationExample)
+	b.SetBytes(int64(len(data)))
+	b.ReportAllocs()
+
+	for b.Loop() {
+		location, err := ocpi230http.Decode[types.Location](data)
+		if err != nil {
+			b.Fatal(err)
+		}
+
+		_, err = ocpi230http.Encode(location.Value)
+		if err != nil {
+			b.Fatal(err)
+		}
+	}
+}
+
+// BenchmarkLocationPage reads a page of 100 Locations.
+func BenchmarkLocationPage(b *testing.B) {
+	page, err := json.Marshal(
+		slices.Repeat(
+			[]json.RawMessage{readExample(b, locationExample)}, pageItems,
+		),
+	)
+	if err != nil {
+		b.Fatal(err)
+	}
+
+	b.SetBytes(int64(len(page)))
+	b.ReportAllocs()
+
+	for b.Loop() {
+		items, err := ocpi230http.DecodeList[types.Location](page)
+		if err != nil || len(items) != pageItems {
+			b.Fatal(len(items), err)
+		}
 	}
 }
 
