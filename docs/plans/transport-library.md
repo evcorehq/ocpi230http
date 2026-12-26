@@ -249,7 +249,7 @@ Each task ends with `make check`, the godoc, `doc.go`, the README and a line in
 - [x] **3. Tokens and `Authorization`.**
   Tests: both examples of the spec; no Base64; two spaces; 65 characters; no
   way of printing shows the token. Fuzz.
-- [ ] **4. Message IDs and routing headers.**
+- [x] **4. Message IDs and routing headers.**
   Tests: each header missing; half a pair; a header that is present twice.
   Fuzz.
 - [ ] **5. Status codes and pagination.**
