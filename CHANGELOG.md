@@ -8,6 +8,10 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- Add `CredentialsToken`, which is never shown when it is printed or logged.
+
 ### Documentation
 
 - Add the [plan](docs/plans/transport-library.md) of the library.
