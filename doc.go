@@ -36,10 +36,18 @@
 // [ParsePageResponse] reads the link to that page and the two counts from the
 // response, and [PageResponse.Write] writes them.
 //
+// # Responses
+//
+// [ParseResponse] reads the response format, the body of every response, and
+// [Response.JSON] writes it. Data holds the object or the list as JSON text. A
+// field that the spec does not name is no error: it comes back as an
+// [UnknownField].
+//
 // # Errors
 //
 // A function returns a [*types.ValidationError] of ocpi230types for a value
 // that breaks a rule. It names the header or the field, the rule and the
 // section of the spec. The error text gives the length of the refused value,
-// never the value.
+// never the value. A body that is not valid JSON gives [ErrInvalidJSON],
+// because it needs another answer.
 package ocpi230http
