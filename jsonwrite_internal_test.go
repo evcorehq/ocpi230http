@@ -4,7 +4,6 @@ package ocpi230http
 
 import (
 	"encoding/json"
-	"strconv"
 	"testing"
 
 	types "github.com/evcorehq/ocpi230types"
@@ -16,7 +15,7 @@ func writeSample(buf []byte, value sample) []byte {
 	writeRequired(obj, nameField, value.name, appendString)
 	writeOptional(obj, "price", value.price, appendNumber)
 	writeOptionalList(obj, "counts", value.counts, appendInt)
-	writeRequiredList(obj, flagsField, value.flags, strconv.AppendBool)
+	writeRequiredList(obj, flagsField, value.flags, appendBool)
 	writeOptional(obj, "inner", value.inner, writeSample)
 
 	return obj.end()

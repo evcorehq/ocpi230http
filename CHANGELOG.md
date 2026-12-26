@@ -8,6 +8,13 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+The JSON of the Locations module. It needs `ocpi230types` v0.3.0.
+
+### Features
+
+- Add `types.Location`, `types.EVSE` and `types.Connector` to `Object`, so that
+  `Decode`, `DecodeList`, `Encode` and `EncodeList` accept them.
+
 ### Build System
 
 - Add `make generate`, which writes the JSON code of the classes of

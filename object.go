@@ -1,12 +1,17 @@
 package ocpi230http
 
-import "encoding/json"
+import (
+	"encoding/json"
+
+	types "github.com/evcorehq/ocpi230types"
+)
 
 //go:generate go run ./internal/gen/cmd
 
 // Object lists the classes that [Decode] and [Encode] can read and write.
 type Object interface {
-	Credentials | Version | VersionDetails
+	Credentials | Version | VersionDetails |
+		types.Location | types.EVSE | types.Connector
 }
 
 // Decoded is an object that [Decode] has read.
@@ -41,6 +46,9 @@ func codecs() []any {
 		codec[VersionDetails]{
 			read: readVersionDetails, write: writeVersionDetails,
 		},
+		codec[types.Location]{read: readLocation, write: writeLocation},
+		codec[types.EVSE]{read: readEVSE, write: writeEVSE},
+		codec[types.Connector]{read: readConnector, write: writeConnector},
 	}
 }
 

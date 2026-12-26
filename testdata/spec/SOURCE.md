@@ -13,8 +13,8 @@ The MIT license of this repository does not cover them. The license of the
 specification does not allow sharing a changed version, so do not edit these
 files. For a new edition, copy them again.
 
-Copied: the chapters Transport and format, Status codes, Versions, Credentials
-and Terminology, `copyright.asciidoc`, and the examples of those chapters. The
-tests will read them.
+Copied: the chapters Transport and format, Status codes, Versions, Credentials,
+Terminology, Types and Locations, `copyright.asciidoc`, and the examples of
+those chapters. The tests read the examples.
 
 [by-nd]: https://creativecommons.org/licenses/by-nd/4.0/legalcode

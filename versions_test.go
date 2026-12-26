@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/evcorehq/ocpi230http"
+	types "github.com/evcorehq/ocpi230types"
 )
 
 const (
@@ -101,15 +102,28 @@ func FuzzDecode(f *testing.F) {
 	f.Add([]byte(`{"version":"\u00e9","endpoints":[{"role":null}],"x":1}`))
 	f.Add([]byte(unclosed))
 
-	f.Fuzz(func(t *testing.T, data []byte) {
-		got, err := ocpi230http.Decode[ocpi230http.VersionDetails](data)
-		if err != nil {
-			return
-		}
+	f.Add([]byte(`{"id":"1","standard":"CHADEMO","format":"CABLE",` +
+		`"power_type":"DC","max_voltage":400,"max_amperage":50,` +
+		`"tariff_ids":["a"],"last_updated":"2026-01-01T00:00:00Z"}`))
 
-		_, err = ocpi230http.Encode(got.Value)
-		if err != nil {
-			t.Error(err)
-		}
+	f.Fuzz(func(t *testing.T, data []byte) {
+		checkEncodes[ocpi230http.VersionDetails](t, data)
+		checkEncodes[types.Connector](t, data)
+		checkEncodes[types.Location](t, data)
 	})
+}
+
+// checkEncodes checks that Encode accepts what Decode reads from data.
+func checkEncodes[T ocpi230http.Object](t *testing.T, data []byte) {
+	t.Helper()
+
+	got, err := ocpi230http.Decode[T](data)
+	if err != nil {
+		return
+	}
+
+	_, err = ocpi230http.Encode(got.Value)
+	if err != nil {
+		t.Error(err)
+	}
 }

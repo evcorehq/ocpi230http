@@ -293,4 +293,4 @@ maintainer signs each release tag.
 | --- | --- |
 | Task 3 | Its main branch, which already has the types for v0.1.0. Until the tag exists, `go.mod` names a commit |
 | Release v0.1.0 | Its tag v0.1.0, which the maintainer makes |
-| Task 11 | Its Locations, planned as v0.2.0 |
+| Task 11 | Its Locations. `go.mod` names v0.3.0, which also has the classes of task 12 |

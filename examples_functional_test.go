@@ -121,8 +121,13 @@ func readExample(tb testing.TB, name string) json.RawMessage {
 // same JSON values.
 func checkExample[T ocpi230http.Object](t *testing.T, name string) {
 	t.Helper()
+	checkObject[T](t, name, readExample(t, name))
+}
 
-	data := readExample(t, name)
+// checkObject reads data as a T, and checks that Encode gives the same JSON
+// values. A fault message starts with name.
+func checkObject[T ocpi230http.Object](t *testing.T, name string, data []byte) {
+	t.Helper()
 
 	got, err := ocpi230http.Decode[T](data)
 	if err != nil || got.Unknown != nil {
