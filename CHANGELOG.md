@@ -18,6 +18,7 @@ with the section names of Conventional Changelog. The project follows
 - Add `PageRequest`, `ParsePageRequest` and `PageRequest.NextURL`.
 - Add `PageResponse` and `ParsePageResponse`.
 - Add `Response`, `ParseResponse` and `ErrInvalidJSON`, for the response format.
+- Add the enums `ModuleID`, `VersionNumber` and `InterfaceRole`.
 - Add `UnknownField`, for the JSON fields that the spec does not name.
 
 ### Documentation

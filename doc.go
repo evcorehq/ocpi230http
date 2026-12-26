@@ -43,6 +43,11 @@
 // field that the spec does not name is no error: it comes back as an
 // [UnknownField].
 //
+// # Versions
+//
+// [ModuleID] and [VersionNumber] are open: they accept a value that the spec
+// does not list, and IsKnown tells it apart. [InterfaceRole] is closed.
+//
 // # Errors
 //
 // A function returns a [*types.ValidationError] of ocpi230types for a value
