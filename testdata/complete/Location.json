@@ -100,11 +100,37 @@
   "parking_places": [
     {
       "id": "P1",
+      "physical_reference": "A-12",
       "vehicle_types": [
-        "PERSONAL_VEHICLE"
+        "PERSONAL_VEHICLE",
+        "DISABLED"
       ],
-      "restricted_to_type": false,
-      "reservation_required": false
+      "max_vehicle_weight": 3500,
+      "max_vehicle_height": 210.5,
+      "max_vehicle_length": 550,
+      "max_vehicle_width": 220,
+      "parking_space_length": 600,
+      "parking_space_width": 350,
+      "dangerous_goods_allowed": false,
+      "direction": "PERPENDICULAR",
+      "drive_through": false,
+      "restricted_to_type": true,
+      "reservation_required": false,
+      "time_limit": 120,
+      "roofed": true,
+      "images": [
+        {
+          "url": "https://example.com/p1.png",
+          "category": "LOCATION",
+          "type": "png"
+        }
+      ],
+      "lighting": true,
+      "refrigeration_outlet": false,
+      "standards": [
+        "PAS 1899"
+      ],
+      "apds_reference": "place-1"
     }
   ],
   "directions": [
@@ -127,7 +153,46 @@
   ],
   "time_zone": "Europe/Brussels",
   "opening_times": {
-    "twentyfourseven": true
+    "regular_hours": [
+      {
+        "weekday": 1,
+        "period_begin": "08:00",
+        "period_end": "20:00"
+      },
+      {
+        "weekday": 2,
+        "period_begin": "08:00",
+        "period_end": "20:00"
+      },
+      {
+        "weekday": 3,
+        "period_begin": "08:00",
+        "period_end": "20:00"
+      },
+      {
+        "weekday": 4,
+        "period_begin": "08:00",
+        "period_end": "20:00"
+      },
+      {
+        "weekday": 5,
+        "period_begin": "08:00",
+        "period_end": "20:00"
+      }
+    ],
+    "twentyfourseven": false,
+    "exceptional_openings": [
+      {
+        "period_begin": "2014-06-21T09:00:00Z",
+        "period_end": "2014-06-21T12:00:00Z"
+      }
+    ],
+    "exceptional_closings": [
+      {
+        "period_begin": "2014-06-24T00:00:00Z",
+        "period_end": "2014-06-25T00:00:00Z"
+      }
+    ]
   },
   "charging_when_closed": true,
   "images": [
@@ -138,7 +203,41 @@
     }
   ],
   "energy_mix": {
-    "is_green_energy": true
+    "is_green_energy": false,
+    "energy_sources": [
+      {
+        "source": "GENERAL_GREEN",
+        "percentage": 35.9
+      },
+      {
+        "source": "GAS",
+        "percentage": 6.3
+      },
+      {
+        "source": "COAL",
+        "percentage": 33.2
+      },
+      {
+        "source": "GENERAL_FOSSIL",
+        "percentage": 2.9
+      },
+      {
+        "source": "NUCLEAR",
+        "percentage": 21.7
+      }
+    ],
+    "environ_impact": [
+      {
+        "category": "NUCLEAR_WASTE",
+        "amount": 0.0006
+      },
+      {
+        "category": "CARBON_DIOXIDE",
+        "amount": 372
+      }
+    ],
+    "supplier_name": "E.ON Energy Deutschland",
+    "energy_product_name": "E.ON DirektStrom eco"
   },
   "help_phone": "+3212345678",
   "last_updated": "2024-05-01T10:00:00Z"

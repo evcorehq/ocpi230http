@@ -1,0 +1,93 @@
+{
+  "country_code": "DE",
+  "party_id": "ALL",
+  "id": "T1",
+  "currency": "EUR",
+  "type": "REGULAR",
+  "tariff_alt_text": [
+    {
+      "language": "en",
+      "text": "2.00 euro per hour"
+    }
+  ],
+  "tariff_alt_url": "https://example.com/tariffs/T1",
+  "min_price": {
+    "before_taxes": 0.5,
+    "after_taxes": 0.55
+  },
+  "max_price": {
+    "before_taxes": 10
+  },
+  "elements": [
+    {
+      "price_components": [
+        {
+          "type": "TIME",
+          "price": 2.0,
+          "vat": 10.0,
+          "step_size": 300
+        }
+      ],
+      "restrictions": {
+        "start_time": "13:30",
+        "end_time": "00:00",
+        "start_date": "2015-12-24",
+        "end_date": "2015-12-27",
+        "min_kwh": 20,
+        "max_kwh": 50,
+        "min_current": 5,
+        "max_current": 20.5,
+        "min_power": 5,
+        "max_power": 20,
+        "min_duration": 60,
+        "max_duration": 1800,
+        "day_of_week": [
+          "MONDAY",
+          "SUNDAY"
+        ],
+        "reservation": "RESERVATION"
+      }
+    }
+  ],
+  "tax_included": "N/A",
+  "start_date_time": "2024-01-01T00:00:00Z",
+  "end_date_time": "2025-01-01T00:00:00Z",
+  "energy_mix": {
+    "is_green_energy": false,
+    "energy_sources": [
+      {
+        "source": "GENERAL_GREEN",
+        "percentage": 35.9
+      },
+      {
+        "source": "GAS",
+        "percentage": 6.3
+      },
+      {
+        "source": "COAL",
+        "percentage": 33.2
+      },
+      {
+        "source": "GENERAL_FOSSIL",
+        "percentage": 2.9
+      },
+      {
+        "source": "NUCLEAR",
+        "percentage": 21.7
+      }
+    ],
+    "environ_impact": [
+      {
+        "category": "NUCLEAR_WASTE",
+        "amount": 0.0006
+      },
+      {
+        "category": "CARBON_DIOXIDE",
+        "amount": 372
+      }
+    ],
+    "supplier_name": "E.ON Energy Deutschland",
+    "energy_product_name": "E.ON DirektStrom eco"
+  },
+  "last_updated": "2024-01-01T00:00:00Z"
+}

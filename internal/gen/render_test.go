@@ -15,7 +15,7 @@ func TestRender(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	code, err := render(found)
+	code, err := render(found, []string{cableType, plugType})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -24,6 +24,10 @@ func TestRender(t *testing.T) {
 	words := strings.Join(strings.Fields(string(code)), " ")
 
 	for _, want := range []string{
+		`case *types.Cable: return codec[types.Cable]{` +
+			`read: readCable, write: writeCable}`,
+		`case *types.Plug: return codec[types.Plug]{` +
+			`read: readPlug, write: appendString}`,
 		`openObject(path, raw, "Cable", "Locations, Cable class")`,
 		`MaxPower: required(obj, "max_power", readNumber),`,
 		`IsNew: optional(obj, "is_new", readBool),`,

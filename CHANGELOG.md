@@ -8,6 +8,13 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+The JSON of every module of OCPI 2.3.0 Edition 2.
+
+### Features
+
+- Add the objects of these modules to `Object`: Tokens, Tariffs, Sessions, CDRs,
+  Commands, Charging Profiles, Hub Client Info and Invoice Reconciliation.
+
 ## [v0.2.0] - 2026-12-26
 
 The JSON of the Locations module. It needs `ocpi230types` v0.3.0.

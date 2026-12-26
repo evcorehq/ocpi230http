@@ -64,12 +64,13 @@
 // for each role of each party. Printing it does not show the token, but the
 // text that [Encode] returns holds it.
 //
-// # Locations
+// # Other modules
 //
-// The classes of the Locations module come from ocpi230types: [types.Location],
-// [types.EVSE] and [types.Connector]. Each one is an [Object] of its own,
-// because the module has a request for each. A PATCH request holds only the
-// fields that change, so it is not an Object.
+// The classes of the other modules come from ocpi230types, such as
+// [types.Location], [types.CDR] and [types.StartSession]. [Object] lists each
+// class that a request or a response can hold, so [types.EVSE] is in the list
+// and [types.EnergyMix] is not. A PATCH request holds only the fields that
+// change, so it is not an Object.
 //
 // # Errors
 //

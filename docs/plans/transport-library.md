@@ -277,7 +277,7 @@ Each task ends with `make check`, the godoc, `doc.go`, the README and a line in
 
 ### Release v0.3.0: the other modules
 
-- [ ] **12.** Tokens, Tariffs, Sessions, CDRs, Commands, Charging Profiles, Hub
+- [x] **12.** Tokens, Tariffs, Sessions, CDRs, Commands, Charging Profiles, Hub
   Client Info and Invoice Reconciliation, each when `ocpi230types` has it.
 - [ ] **13. Exit gate.** Every example of the spec, and every field of its
   tables.
