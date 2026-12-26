@@ -14,7 +14,7 @@ specification does not allow sharing a changed version, so do not edit these
 files. For a new edition, copy them again.
 
 Copied: the chapters Transport and format, Status codes, Versions, Credentials,
-Terminology, Types and Locations, `copyright.asciidoc`, and the examples of
-those chapters. The tests read the examples.
+Terminology and Types, the chapter of each module, `copyright.asciidoc`, and the
+examples of those chapters. The tests read every example.
 
 [by-nd]: https://creativecommons.org/licenses/by-nd/4.0/legalcode
