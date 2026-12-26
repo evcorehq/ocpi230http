@@ -43,10 +43,19 @@
 // field that the spec does not name is no error: it comes back as an
 // [UnknownField].
 //
+// # Objects
+//
+// [Decode] reads the JSON of one object, and reports every fault with the path
+// to its field. [DecodeList] reads a list, and keeps the good items when others
+// have faults. [Encode] and [EncodeList] write them, and refuse what Decode
+// would refuse. [Object] lists the classes.
+//
 // # Versions
 //
 // [ModuleID] and [VersionNumber] are open: they accept a value that the spec
 // does not list, and IsKnown tells it apart. [InterfaceRole] is closed.
+//
+// The version information endpoint returns a list of [Version].
 //
 // # Errors
 //

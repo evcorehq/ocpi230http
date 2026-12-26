@@ -98,6 +98,11 @@ func build[F, T any](
 	return value, true
 }
 
+// noRule is the constructor of a class that has no rule between its fields.
+//
+//nolint:ireturn // T is a concrete class.
+func noRule[T any](fields T) (T, error) { return fields, nil }
+
 // required returns the field name of obj, with the cardinality 1.
 //
 //nolint:ireturn // T is a concrete type.
