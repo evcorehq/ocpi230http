@@ -92,7 +92,7 @@ func ParseMessageIDs(header http.Header) (MessageIDs, error) {
 
 // parseMessageId returns the ID in the header name.
 func parseMessageId(header http.Header, name string) (string, error) {
-	value, _, err := singleHeader(
+	value, err := singleHeader(
 		header, name, messageIdType, messageIDsSection,
 	)
 	if err != nil {
