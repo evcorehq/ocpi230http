@@ -34,7 +34,7 @@ func readAll[T any](
 	)
 
 	for _, text := range texts {
-		dec := &decoder{errs: nil}
+		dec := &decoder{errs: nil, unknown: nil}
 
 		value, ok := read(dec, valuePath, json.RawMessage(text))
 		if ok {

@@ -16,9 +16,11 @@ const (
 	cardinalitySection = "Terminology, Cardinality"
 )
 
-// decoder collects the faults that the readers find in one JSON text.
+// decoder collects what the readers find in one JSON text: the faults, and the
+// fields that the spec does not name.
 type decoder struct {
-	errs []error
+	errs    []error
+	unknown []UnknownField
 }
 
 // valueReader reads raw, the JSON value of the field at path. It records each
