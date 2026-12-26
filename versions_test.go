@@ -52,7 +52,8 @@ func TestVersionDetails_ReportsEveryFault(t *testing.T) {
 		`{}`:                                 {versionField, endpointsField},
 		`{"version":"2.3.0","endpoints":[]}`: {endpointsField},
 		`{"version":"","endpoints":[5,{"identifier":"a","role":"x"}]}`: {
-			versionField, "endpoints[0]", "endpoints[1].role", "endpoints[1].url",
+			versionField, "endpoints[0]", "endpoints[1].role",
+			"endpoints[1].url",
 		},
 	} {
 		got, err := ocpi230http.Decode[ocpi230http.VersionDetails](
