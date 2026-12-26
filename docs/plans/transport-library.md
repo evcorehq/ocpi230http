@@ -91,11 +91,11 @@ them.
 
 ```go
 response, err := ocpi230http.ParseResponse(body)       // the response format
-result, err := ocpi230http.Decode[types.Location](response.Data())
+result, err := ocpi230http.Decode[types.Location](response.Data)
 result.Value                                           // types.Location
 result.Unknown                                         // []UnknownField
 
-items, err := ocpi230http.DecodeList[types.Location](response.Data())
+items, err := ocpi230http.DecodeList[types.Location](response.Data)
 items[3].Err                                           // the faults of item 3
 
 data, err := ocpi230http.Encode(location)
