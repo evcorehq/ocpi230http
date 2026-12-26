@@ -1,6 +1,7 @@
 package ocpi230http
 
 import (
+	"errors"
 	"strings"
 
 	types "github.com/evcorehq/ocpi230types"
@@ -29,4 +30,20 @@ func refused(field, typeName, value, rule, section string) error {
 // length.
 func mask(secret string) string {
 	return strings.Repeat("*", len(secret))
+}
+
+// inField returns err with the path field in front of the path of each
+// [*types.ValidationError], or nil if err is nil. It copies the errors, so err
+// does not change.
+func inField(field string, err error) error {
+	found := types.ValidationErrors(err)
+	errs := make([]error, len(found))
+
+	for i, inner := range found {
+		moved := *inner
+		moved.Field = strings.TrimSuffix(field+"."+inner.Field, ".")
+		errs[i] = &moved
+	}
+
+	return errors.Join(errs...)
 }

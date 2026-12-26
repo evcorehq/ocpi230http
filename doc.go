@@ -18,6 +18,11 @@
 // [ParseMessageIDs] reads the two IDs that every request and response has, and
 // [MessageIDs.Write] writes them. A response repeats the IDs of its request.
 //
+// # Message routing
+//
+// [ParseRouting] reads the four OCPI-to and OCPI-from headers as two [Party]
+// values, and [Routing.Write] writes them. A pair that is missing is nil.
+//
 // # Errors
 //
 // A function returns a [*types.ValidationError] of ocpi230types for a value
