@@ -224,8 +224,8 @@ the same commands. Run `make check` before pushing.
 - Levels: unit and functional tests. The functional tests read the copies of
   the spec in `testdata/spec`. There is none yet: the
   [plan](plans/transport-library.md) adds them.
-- Fuzz targets: `FuzzParseAuthorization`. Each parser of a header, of a query or
-  of a body owes one.
+- Fuzz targets: `FuzzParseAuthorization` and `FuzzParseMessageIDs`. Each parser
+  of a header, of a query or of a body owes one.
 - Named hot paths: the reading of the `Authorization` header
   (`BenchmarkParseAuthorization`). The [plan](plans/transport-library.md#speed)
   adds the reading of a response and of a Location.

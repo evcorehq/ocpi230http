@@ -13,6 +13,11 @@
 // [CredentialsToken.Value] returns the text: printing or logging a token gives
 // its length.
 //
+// # Message IDs
+//
+// [ParseMessageIDs] reads the two IDs that every request and response has, and
+// [MessageIDs.Write] writes them. A response repeats the IDs of its request.
+//
 // # Errors
 //
 // A function returns a [*types.ValidationError] of ocpi230types for a value
