@@ -225,8 +225,8 @@ the same commands. Run `make check` before pushing.
   the spec in `testdata/spec`. `TestStatusCodes_MatchTheSpec` compares the codes
   with their tables. The [plan](plans/transport-library.md) adds the others.
 - Fuzz targets: `FuzzParseAuthorization`, `FuzzParseMessageIDs`,
-  `FuzzParsePageRequest` and `FuzzParseRouting`. Each parser of a
-  header, of a query or of a body owes one.
+  `FuzzParsePageRequest`, `FuzzParsePageResponse` and `FuzzParseRouting`. Each
+  parser of a header, of a query or of a body owes one.
 - Named hot paths: the reading of the `Authorization` header
   (`BenchmarkParseAuthorization`). The [plan](plans/transport-library.md#speed)
   adds the reading of a response and of a Location.
