@@ -13,7 +13,6 @@ import (
 
 const (
 	sampleSection = "Test"
-	nameField     = "name"
 	flagsField    = "flags"
 	innerFlags    = "inner.flags"
 	firstCount    = 1
