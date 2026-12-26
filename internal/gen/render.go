@@ -32,11 +32,13 @@ func read%[1]s(
 ) (types.%[1]s, bool) {
 `
 
-// render returns the Go code of found, in the order of the names.
-func render(found map[string]typeInfo) ([]byte, error) {
+// render returns the Go code of found, in the order of the names. roots holds
+// the names of the types that need a codec.
+func render(found map[string]typeInfo, roots []string) ([]byte, error) {
 	var code strings.Builder
 
 	code.WriteString(header)
+	writeCodecs(&code, found, roots)
 
 	for _, name := range slices.Sorted(maps.Keys(found)) {
 		info := found[name]
@@ -58,6 +60,33 @@ func render(found map[string]typeInfo) ([]byte, error) {
 	}
 
 	return text, nil
+}
+
+// writeCodecs writes the function that returns the codec of each type in roots.
+func writeCodecs(
+	code *strings.Builder, found map[string]typeInfo, roots []string,
+) {
+	code.WriteString(`
+// typesCodec returns the codec of the type that class points to.
+func typesCodec(class any) any {
+	switch class.(type) {
+`)
+
+	for _, name := range roots {
+		writer := writerOf(found[name])
+		if found[name].kind == kindText {
+			// Go 1.26 does not infer the type of a function in a struct.
+			writer += "[types." + name + "]"
+		}
+
+		fmt.Fprintf(
+			code, "case *types.%[1]s:\nreturn codec[types.%[1]s]{"+
+				"read: read%[1]s, write: %[2]s}\n",
+			name, writer,
+		)
+	}
+
+	code.WriteString("default:\nreturn nil\n}\n}\n")
 }
 
 // writeTextReader writes the function that reads info, a JSON string.

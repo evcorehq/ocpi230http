@@ -8,6 +8,114 @@ import (
 	types "github.com/evcorehq/ocpi230types"
 )
 
+// typesCodec returns the codec of the type that class points to.
+func typesCodec(class any) any {
+	switch class.(type) {
+	case *types.Location:
+		return codec[types.Location]{read: readLocation, write: writeLocation}
+	case *types.EVSE:
+		return codec[types.EVSE]{read: readEVSE, write: writeEVSE}
+	case *types.Connector:
+		return codec[types.Connector]{read: readConnector, write: writeConnector}
+	case *types.Token:
+		return codec[types.Token]{read: readToken, write: writeToken}
+	case *types.AuthorizationInfo:
+		return codec[types.AuthorizationInfo]{read: readAuthorizationInfo, write: writeAuthorizationInfo}
+	case *types.LocationReferences:
+		return codec[types.LocationReferences]{read: readLocationReferences, write: writeLocationReferences}
+	case *types.Tariff:
+		return codec[types.Tariff]{read: readTariff, write: writeTariff}
+	case *types.Session:
+		return codec[types.Session]{read: readSession, write: writeSession}
+	case *types.ChargingPreferences:
+		return codec[types.ChargingPreferences]{read: readChargingPreferences, write: writeChargingPreferences}
+	case *types.ChargingPreferencesResponse:
+		return codec[types.ChargingPreferencesResponse]{read: readChargingPreferencesResponse, write: appendString[types.ChargingPreferencesResponse]}
+	case *types.CDR:
+		return codec[types.CDR]{read: readCDR, write: writeCDR}
+	case *types.CancelReservation:
+		return codec[types.CancelReservation]{read: readCancelReservation, write: writeCancelReservation}
+	case *types.ReserveNow:
+		return codec[types.ReserveNow]{read: readReserveNow, write: writeReserveNow}
+	case *types.StartSession:
+		return codec[types.StartSession]{read: readStartSession, write: writeStartSession}
+	case *types.StopSession:
+		return codec[types.StopSession]{read: readStopSession, write: writeStopSession}
+	case *types.UnlockConnector:
+		return codec[types.UnlockConnector]{read: readUnlockConnector, write: writeUnlockConnector}
+	case *types.CommandResponse:
+		return codec[types.CommandResponse]{read: readCommandResponse, write: writeCommandResponse}
+	case *types.CommandResult:
+		return codec[types.CommandResult]{read: readCommandResult, write: writeCommandResult}
+	case *types.SetChargingProfile:
+		return codec[types.SetChargingProfile]{read: readSetChargingProfile, write: writeSetChargingProfile}
+	case *types.ActiveChargingProfile:
+		return codec[types.ActiveChargingProfile]{read: readActiveChargingProfile, write: writeActiveChargingProfile}
+	case *types.ChargingProfileResponse:
+		return codec[types.ChargingProfileResponse]{read: readChargingProfileResponse, write: writeChargingProfileResponse}
+	case *types.ActiveChargingProfileResult:
+		return codec[types.ActiveChargingProfileResult]{read: readActiveChargingProfileResult, write: writeActiveChargingProfileResult}
+	case *types.ChargingProfileResult:
+		return codec[types.ChargingProfileResult]{read: readChargingProfileResult, write: writeChargingProfileResult}
+	case *types.ClearProfileResult:
+		return codec[types.ClearProfileResult]{read: readClearProfileResult, write: writeClearProfileResult}
+	case *types.ClientInfo:
+		return codec[types.ClientInfo]{read: readClientInfo, write: writeClientInfo}
+	case *types.InvoiceReconciliationRecord:
+		return codec[types.InvoiceReconciliationRecord]{read: readInvoiceReconciliationRecord, write: writeInvoiceReconciliationRecord}
+	default:
+		return nil
+	}
+}
+
+// readActiveChargingProfile reads the type ActiveChargingProfile.
+func readActiveChargingProfile(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ActiveChargingProfile, bool) {
+	obj, ok := dec.openObject(path, raw, "ActiveChargingProfile", "Charging Profiles, ActiveChargingProfile class")
+	if !ok {
+		return types.ActiveChargingProfile{}, false
+	}
+
+	return build(obj, types.ActiveChargingProfileFields{
+		StartDateTime:   required(obj, "start_date_time", readDateTime),
+		ChargingProfile: required(obj, "charging_profile", readChargingProfile),
+	}, types.NewActiveChargingProfile)
+}
+
+// writeActiveChargingProfile writes the class ActiveChargingProfile.
+func writeActiveChargingProfile(buf []byte, value types.ActiveChargingProfile) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "start_date_time", value.StartDateTime(), appendString)
+	writeRequired(obj, "charging_profile", value.ChargingProfile(), writeChargingProfile)
+
+	return obj.end()
+}
+
+// readActiveChargingProfileResult reads the type ActiveChargingProfileResult.
+func readActiveChargingProfileResult(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ActiveChargingProfileResult, bool) {
+	obj, ok := dec.openObject(path, raw, "ActiveChargingProfileResult", "Charging Profiles, ActiveChargingProfileResult class")
+	if !ok {
+		return types.ActiveChargingProfileResult{}, false
+	}
+
+	return build(obj, types.ActiveChargingProfileResultFields{
+		Result:  required(obj, "result", readChargingProfileResultType),
+		Profile: optional(obj, "profile", readActiveChargingProfile),
+	}, types.NewActiveChargingProfileResult)
+}
+
+// writeActiveChargingProfileResult writes the class ActiveChargingProfileResult.
+func writeActiveChargingProfileResult(buf []byte, value types.ActiveChargingProfileResult) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "result", value.Result(), appendString)
+	writeOptional(obj, "profile", value.Profile(), writeActiveChargingProfile)
+
+	return obj.end()
+}
+
 // readAdditionalGeoLocation reads the type AdditionalGeoLocation.
 func readAdditionalGeoLocation(
 	dec *decoder, path string, raw json.RawMessage,
@@ -30,6 +138,50 @@ func writeAdditionalGeoLocation(buf []byte, value types.AdditionalGeoLocation) [
 	writeRequired(obj, "latitude", value.Latitude(), appendString)
 	writeRequired(obj, "longitude", value.Longitude(), appendString)
 	writeOptional(obj, "name", value.Name(), writeDisplayText)
+
+	return obj.end()
+}
+
+// readAllowedType reads the type AllowedType.
+func readAllowedType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.AllowedType, bool) {
+	return textOf("AllowedType", "Tokens, AllowedType enum", types.ParseAllowedType)(dec, path, raw)
+}
+
+// readAuthMethod reads the type AuthMethod.
+func readAuthMethod(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.AuthMethod, bool) {
+	return textOf("AuthMethod", "CDRs, AuthMethod enum", types.ParseAuthMethod)(dec, path, raw)
+}
+
+// readAuthorizationInfo reads the type AuthorizationInfo.
+func readAuthorizationInfo(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.AuthorizationInfo, bool) {
+	obj, ok := dec.openObject(path, raw, "AuthorizationInfo", "Tokens, AuthorizationInfo class")
+	if !ok {
+		return types.AuthorizationInfo{}, false
+	}
+
+	return build(obj, types.AuthorizationInfoFields{
+		Allowed:                required(obj, "allowed", readAllowedType),
+		Token:                  required(obj, "token", readToken),
+		Location:               optional(obj, "location", readLocationReferences),
+		AuthorizationReference: optional(obj, "authorization_reference", readCiString36),
+		Info:                   optional(obj, "info", readDisplayText),
+	}, types.NewAuthorizationInfo)
+}
+
+// writeAuthorizationInfo writes the class AuthorizationInfo.
+func writeAuthorizationInfo(buf []byte, value types.AuthorizationInfo) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "allowed", value.Allowed(), appendString)
+	writeRequired(obj, "token", value.Token(), writeToken)
+	writeOptional(obj, "location", value.Location(), writeLocationReferences)
+	writeOptional(obj, "authorization_reference", value.AuthorizationReference(), appendString)
+	writeOptional(obj, "info", value.Info(), writeDisplayText)
 
 	return obj.end()
 }
@@ -60,11 +212,406 @@ func writeBusinessDetails(buf []byte, value types.BusinessDetails) []byte {
 	return obj.end()
 }
 
+// readCDR reads the type CDR.
+func readCDR(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CDR, bool) {
+	obj, ok := dec.openObject(path, raw, "CDR", "CDRs, CDR class")
+	if !ok {
+		return types.CDR{}, false
+	}
+
+	return build(obj, types.CDRFields{
+		CountryCode:              required(obj, "country_code", readCiString2),
+		PartyId:                  required(obj, "party_id", readCiString3),
+		Id:                       required(obj, "id", readCiString39),
+		StartDateTime:            required(obj, "start_date_time", readDateTime),
+		EndDateTime:              required(obj, "end_date_time", readDateTime),
+		SessionId:                optional(obj, "session_id", readCiString36),
+		CdrToken:                 required(obj, "cdr_token", readCdrToken),
+		AuthMethod:               required(obj, "auth_method", readAuthMethod),
+		AuthorizationReference:   optional(obj, "authorization_reference", readCiString36),
+		CdrLocation:              required(obj, "cdr_location", readCdrLocation),
+		MeterId:                  optional(obj, "meter_id", readString255),
+		Currency:                 required(obj, "currency", readString3),
+		Tariffs:                  optionalList(obj, "tariffs", readTariff),
+		ChargingPeriods:          requiredList(obj, "charging_periods", readChargingPeriod),
+		SignedData:               optional(obj, "signed_data", readSignedData),
+		TotalCost:                required(obj, "total_cost", readPrice),
+		TotalFixedCost:           optional(obj, "total_fixed_cost", readPrice),
+		TotalEnergy:              required(obj, "total_energy", readNumber),
+		TotalEnergyCost:          optional(obj, "total_energy_cost", readPrice),
+		TotalTime:                required(obj, "total_time", readNumber),
+		TotalTimeCost:            optional(obj, "total_time_cost", readPrice),
+		TotalParkingTime:         optional(obj, "total_parking_time", readNumber),
+		TotalParkingCost:         optional(obj, "total_parking_cost", readPrice),
+		TotalReservationCost:     optional(obj, "total_reservation_cost", readPrice),
+		Remark:                   optional(obj, "remark", readString255),
+		InvoiceReferenceId:       optional(obj, "invoice_reference_id", readCiString39),
+		Credit:                   optional(obj, "credit", readBool),
+		CreditReferenceId:        optional(obj, "credit_reference_id", readCiString39),
+		HomeChargingCompensation: optional(obj, "home_charging_compensation", readBool),
+		LastUpdated:              required(obj, "last_updated", readDateTime),
+	}, types.NewCDR)
+}
+
+// writeCDR writes the class CDR.
+func writeCDR(buf []byte, value types.CDR) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "country_code", value.CountryCode(), appendString)
+	writeRequired(obj, "party_id", value.PartyId(), appendString)
+	writeRequired(obj, "id", value.Id(), appendString)
+	writeRequired(obj, "start_date_time", value.StartDateTime(), appendString)
+	writeRequired(obj, "end_date_time", value.EndDateTime(), appendString)
+	writeOptional(obj, "session_id", value.SessionId(), appendString)
+	writeRequired(obj, "cdr_token", value.CdrToken(), writeCdrToken)
+	writeRequired(obj, "auth_method", value.AuthMethod(), appendString)
+	writeOptional(obj, "authorization_reference", value.AuthorizationReference(), appendString)
+	writeRequired(obj, "cdr_location", value.CdrLocation(), writeCdrLocation)
+	writeOptional(obj, "meter_id", value.MeterId(), appendString)
+	writeRequired(obj, "currency", value.Currency(), appendString)
+	writeOptionalList(obj, "tariffs", value.Tariffs(), writeTariff)
+	writeRequiredList(obj, "charging_periods", value.ChargingPeriods(), writeChargingPeriod)
+	writeOptional(obj, "signed_data", value.SignedData(), writeSignedData)
+	writeRequired(obj, "total_cost", value.TotalCost(), writePrice)
+	writeOptional(obj, "total_fixed_cost", value.TotalFixedCost(), writePrice)
+	writeRequired(obj, "total_energy", value.TotalEnergy(), appendNumber)
+	writeOptional(obj, "total_energy_cost", value.TotalEnergyCost(), writePrice)
+	writeRequired(obj, "total_time", value.TotalTime(), appendNumber)
+	writeOptional(obj, "total_time_cost", value.TotalTimeCost(), writePrice)
+	writeOptional(obj, "total_parking_time", value.TotalParkingTime(), appendNumber)
+	writeOptional(obj, "total_parking_cost", value.TotalParkingCost(), writePrice)
+	writeOptional(obj, "total_reservation_cost", value.TotalReservationCost(), writePrice)
+	writeOptional(obj, "remark", value.Remark(), appendString)
+	writeOptional(obj, "invoice_reference_id", value.InvoiceReferenceId(), appendString)
+	writeOptional(obj, "credit", value.Credit(), appendBool)
+	writeOptional(obj, "credit_reference_id", value.CreditReferenceId(), appendString)
+	writeOptional(obj, "home_charging_compensation", value.HomeChargingCompensation(), appendBool)
+	writeRequired(obj, "last_updated", value.LastUpdated(), appendString)
+
+	return obj.end()
+}
+
+// readCancelReservation reads the type CancelReservation.
+func readCancelReservation(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CancelReservation, bool) {
+	obj, ok := dec.openObject(path, raw, "CancelReservation", "Commands, CancelReservation class")
+	if !ok {
+		return types.CancelReservation{}, false
+	}
+
+	return build(obj, types.CancelReservationFields{
+		ResponseUrl:   required(obj, "response_url", readURL),
+		ReservationId: required(obj, "reservation_id", readCiString36),
+	}, types.NewCancelReservation)
+}
+
+// writeCancelReservation writes the class CancelReservation.
+func writeCancelReservation(buf []byte, value types.CancelReservation) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "response_url", value.ResponseUrl(), appendString)
+	writeRequired(obj, "reservation_id", value.ReservationId(), appendString)
+
+	return obj.end()
+}
+
 // readCapability reads the type Capability.
 func readCapability(
 	dec *decoder, path string, raw json.RawMessage,
 ) (types.Capability, bool) {
 	return textOf("Capability", "Locations, Capability OpenEnum", types.ParseCapability)(dec, path, raw)
+}
+
+// readCdrDimension reads the type CdrDimension.
+func readCdrDimension(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CdrDimension, bool) {
+	obj, ok := dec.openObject(path, raw, "CdrDimension", "CDRs, CdrDimension class")
+	if !ok {
+		return types.CdrDimension{}, false
+	}
+
+	return build(obj, types.CdrDimensionFields{
+		Type:   required(obj, "type", readCdrDimensionType),
+		Volume: required(obj, "volume", readNumber),
+	}, types.NewCdrDimension)
+}
+
+// writeCdrDimension writes the class CdrDimension.
+func writeCdrDimension(buf []byte, value types.CdrDimension) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "type", value.Type(), appendString)
+	writeRequired(obj, "volume", value.Volume(), appendNumber)
+
+	return obj.end()
+}
+
+// readCdrDimensionType reads the type CdrDimensionType.
+func readCdrDimensionType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CdrDimensionType, bool) {
+	return textOf("CdrDimensionType", "CDRs, CdrDimensionType enum", types.ParseCdrDimensionType)(dec, path, raw)
+}
+
+// readCdrLocation reads the type CdrLocation.
+func readCdrLocation(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CdrLocation, bool) {
+	obj, ok := dec.openObject(path, raw, "CdrLocation", "CDRs, CdrLocation class")
+	if !ok {
+		return types.CdrLocation{}, false
+	}
+
+	return build(obj, types.CdrLocationFields{
+		Id:                 required(obj, "id", readCiString36),
+		Name:               optional(obj, "name", readString255),
+		Address:            required(obj, "address", readString45),
+		City:               required(obj, "city", readString45),
+		PostalCode:         optional(obj, "postal_code", readString10),
+		State:              optional(obj, "state", readString20),
+		Country:            required(obj, "country", readString3),
+		Coordinates:        required(obj, "coordinates", readGeoLocation),
+		EvseUid:            required(obj, "evse_uid", readCiString36),
+		EvseId:             required(obj, "evse_id", readCiString48),
+		ConnectorId:        required(obj, "connector_id", readCiString36),
+		ConnectorStandard:  required(obj, "connector_standard", readConnectorType),
+		ConnectorFormat:    required(obj, "connector_format", readConnectorFormat),
+		ConnectorPowerType: required(obj, "connector_power_type", readPowerType),
+	}, types.NewCdrLocation)
+}
+
+// writeCdrLocation writes the class CdrLocation.
+func writeCdrLocation(buf []byte, value types.CdrLocation) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "id", value.Id(), appendString)
+	writeOptional(obj, "name", value.Name(), appendString)
+	writeRequired(obj, "address", value.Address(), appendString)
+	writeRequired(obj, "city", value.City(), appendString)
+	writeOptional(obj, "postal_code", value.PostalCode(), appendString)
+	writeOptional(obj, "state", value.State(), appendString)
+	writeRequired(obj, "country", value.Country(), appendString)
+	writeRequired(obj, "coordinates", value.Coordinates(), writeGeoLocation)
+	writeRequired(obj, "evse_uid", value.EvseUid(), appendString)
+	writeRequired(obj, "evse_id", value.EvseId(), appendString)
+	writeRequired(obj, "connector_id", value.ConnectorId(), appendString)
+	writeRequired(obj, "connector_standard", value.ConnectorStandard(), appendString)
+	writeRequired(obj, "connector_format", value.ConnectorFormat(), appendString)
+	writeRequired(obj, "connector_power_type", value.ConnectorPowerType(), appendString)
+
+	return obj.end()
+}
+
+// readCdrToken reads the type CdrToken.
+func readCdrToken(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CdrToken, bool) {
+	obj, ok := dec.openObject(path, raw, "CdrToken", "CDRs, CdrToken class")
+	if !ok {
+		return types.CdrToken{}, false
+	}
+
+	return build(obj, types.CdrTokenFields{
+		CountryCode: required(obj, "country_code", readCiString2),
+		PartyId:     required(obj, "party_id", readCiString3),
+		Uid:         required(obj, "uid", readCiString36),
+		Type:        required(obj, "type", readTokenType),
+		ContractId:  required(obj, "contract_id", readCiString36),
+	}, types.NewCdrToken)
+}
+
+// writeCdrToken writes the class CdrToken.
+func writeCdrToken(buf []byte, value types.CdrToken) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "country_code", value.CountryCode(), appendString)
+	writeRequired(obj, "party_id", value.PartyId(), appendString)
+	writeRequired(obj, "uid", value.Uid(), appendString)
+	writeRequired(obj, "type", value.Type(), appendString)
+	writeRequired(obj, "contract_id", value.ContractId(), appendString)
+
+	return obj.end()
+}
+
+// readChargingPeriod reads the type ChargingPeriod.
+func readChargingPeriod(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ChargingPeriod, bool) {
+	obj, ok := dec.openObject(path, raw, "ChargingPeriod", "CDRs, ChargingPeriod class")
+	if !ok {
+		return types.ChargingPeriod{}, false
+	}
+
+	return build(obj, types.ChargingPeriodFields{
+		StartDateTime: required(obj, "start_date_time", readDateTime),
+		Dimensions:    requiredList(obj, "dimensions", readCdrDimension),
+		TariffId:      optional(obj, "tariff_id", readCiString36),
+	}, types.NewChargingPeriod)
+}
+
+// writeChargingPeriod writes the class ChargingPeriod.
+func writeChargingPeriod(buf []byte, value types.ChargingPeriod) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "start_date_time", value.StartDateTime(), appendString)
+	writeRequiredList(obj, "dimensions", value.Dimensions(), writeCdrDimension)
+	writeOptional(obj, "tariff_id", value.TariffId(), appendString)
+
+	return obj.end()
+}
+
+// readChargingPreferences reads the type ChargingPreferences.
+func readChargingPreferences(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ChargingPreferences, bool) {
+	obj, ok := dec.openObject(path, raw, "ChargingPreferences", "Sessions, ChargingPreferences class")
+	if !ok {
+		return types.ChargingPreferences{}, false
+	}
+
+	return build(obj, types.ChargingPreferencesFields{
+		ProfileType:      required(obj, "profile_type", readProfileType),
+		DepartureTime:    optional(obj, "departure_time", readDateTime),
+		EnergyNeed:       optional(obj, "energy_need", readNumber),
+		DischargeAllowed: optional(obj, "discharge_allowed", readBool),
+	}, types.NewChargingPreferences)
+}
+
+// writeChargingPreferences writes the class ChargingPreferences.
+func writeChargingPreferences(buf []byte, value types.ChargingPreferences) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "profile_type", value.ProfileType(), appendString)
+	writeOptional(obj, "departure_time", value.DepartureTime(), appendString)
+	writeOptional(obj, "energy_need", value.EnergyNeed(), appendNumber)
+	writeOptional(obj, "discharge_allowed", value.DischargeAllowed(), appendBool)
+
+	return obj.end()
+}
+
+// readChargingPreferencesResponse reads the type ChargingPreferencesResponse.
+func readChargingPreferencesResponse(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ChargingPreferencesResponse, bool) {
+	return textOf("ChargingPreferencesResponse", "Sessions, ChargingPreferencesResponse enum", types.ParseChargingPreferencesResponse)(dec, path, raw)
+}
+
+// readChargingProfile reads the type ChargingProfile.
+func readChargingProfile(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ChargingProfile, bool) {
+	obj, ok := dec.openObject(path, raw, "ChargingProfile", "Charging Profiles, ChargingProfile class")
+	if !ok {
+		return types.ChargingProfile{}, false
+	}
+
+	return build(obj, types.ChargingProfileFields{
+		StartDateTime:         optional(obj, "start_date_time", readDateTime),
+		Duration:              optional(obj, "duration", readInt),
+		ChargingRateUnit:      required(obj, "charging_rate_unit", readChargingRateUnit),
+		MinChargingRate:       optional(obj, "min_charging_rate", readNumber),
+		ChargingProfilePeriod: optionalList(obj, "charging_profile_period", readChargingProfilePeriod),
+	}, types.NewChargingProfile)
+}
+
+// writeChargingProfile writes the class ChargingProfile.
+func writeChargingProfile(buf []byte, value types.ChargingProfile) []byte {
+	obj := startObject(buf)
+	writeOptional(obj, "start_date_time", value.StartDateTime(), appendString)
+	writeOptional(obj, "duration", value.Duration(), appendInt)
+	writeRequired(obj, "charging_rate_unit", value.ChargingRateUnit(), appendString)
+	writeOptional(obj, "min_charging_rate", value.MinChargingRate(), appendNumber)
+	writeOptionalList(obj, "charging_profile_period", value.ChargingProfilePeriod(), writeChargingProfilePeriod)
+
+	return obj.end()
+}
+
+// readChargingProfilePeriod reads the type ChargingProfilePeriod.
+func readChargingProfilePeriod(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ChargingProfilePeriod, bool) {
+	obj, ok := dec.openObject(path, raw, "ChargingProfilePeriod", "Charging Profiles, ChargingProfilePeriod class")
+	if !ok {
+		return types.ChargingProfilePeriod{}, false
+	}
+
+	return build(obj, types.ChargingProfilePeriodFields{
+		StartPeriod: required(obj, "start_period", readInt),
+		Limit:       required(obj, "limit", readNumber),
+	}, types.NewChargingProfilePeriod)
+}
+
+// writeChargingProfilePeriod writes the class ChargingProfilePeriod.
+func writeChargingProfilePeriod(buf []byte, value types.ChargingProfilePeriod) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "start_period", value.StartPeriod(), appendInt)
+	writeRequired(obj, "limit", value.Limit(), appendNumber)
+
+	return obj.end()
+}
+
+// readChargingProfileResponse reads the type ChargingProfileResponse.
+func readChargingProfileResponse(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ChargingProfileResponse, bool) {
+	obj, ok := dec.openObject(path, raw, "ChargingProfileResponse", "Charging Profiles, ChargingProfileResponse class")
+	if !ok {
+		return types.ChargingProfileResponse{}, false
+	}
+
+	return build(obj, types.ChargingProfileResponseFields{
+		Result:  required(obj, "result", readChargingProfileResponseType),
+		Timeout: required(obj, "timeout", readInt),
+	}, types.NewChargingProfileResponse)
+}
+
+// writeChargingProfileResponse writes the class ChargingProfileResponse.
+func writeChargingProfileResponse(buf []byte, value types.ChargingProfileResponse) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "result", value.Result(), appendString)
+	writeRequired(obj, "timeout", value.Timeout(), appendInt)
+
+	return obj.end()
+}
+
+// readChargingProfileResponseType reads the type ChargingProfileResponseType.
+func readChargingProfileResponseType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ChargingProfileResponseType, bool) {
+	return textOf("ChargingProfileResponseType", "Charging Profiles, ChargingProfileResponseType enum", types.ParseChargingProfileResponseType)(dec, path, raw)
+}
+
+// readChargingProfileResult reads the type ChargingProfileResult.
+func readChargingProfileResult(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ChargingProfileResult, bool) {
+	obj, ok := dec.openObject(path, raw, "ChargingProfileResult", "Charging Profiles, ChargingProfileResult class")
+	if !ok {
+		return types.ChargingProfileResult{}, false
+	}
+
+	return build(obj, types.ChargingProfileResultFields{
+		Result: required(obj, "result", readChargingProfileResultType),
+	}, types.NewChargingProfileResult)
+}
+
+// writeChargingProfileResult writes the class ChargingProfileResult.
+func writeChargingProfileResult(buf []byte, value types.ChargingProfileResult) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "result", value.Result(), appendString)
+
+	return obj.end()
+}
+
+// readChargingProfileResultType reads the type ChargingProfileResultType.
+func readChargingProfileResultType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ChargingProfileResultType, bool) {
+	return textOf("ChargingProfileResultType", "Charging Profiles, ChargingProfileResultType enum", types.ParseChargingProfileResultType)(dec, path, raw)
+}
+
+// readChargingRateUnit reads the type ChargingRateUnit.
+func readChargingRateUnit(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ChargingRateUnit, bool) {
+	return textOf("ChargingRateUnit", "Charging Profiles, ChargingRateUnit enum", types.ParseChargingRateUnit)(dec, path, raw)
 }
 
 // readCiString reads the type CiString.
@@ -88,6 +635,13 @@ func readCiString25(
 	return textOf("CiString(25)", "Types, CiString", types.NewCiString25)(dec, path, raw)
 }
 
+// readCiString255 reads the type CiString255.
+func readCiString255(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CiString255, bool) {
+	return textOf("CiString(255)", "Types, CiString", types.NewCiString255)(dec, path, raw)
+}
+
 // readCiString3 reads the type CiString3.
 func readCiString3(
 	dec *decoder, path string, raw json.RawMessage,
@@ -95,11 +649,25 @@ func readCiString3(
 	return textOf("CiString(3)", "Types, CiString", types.NewCiString3)(dec, path, raw)
 }
 
+// readCiString32 reads the type CiString32.
+func readCiString32(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CiString32, bool) {
+	return textOf("CiString(32)", "Types, CiString", types.NewCiString32)(dec, path, raw)
+}
+
 // readCiString36 reads the type CiString36.
 func readCiString36(
 	dec *decoder, path string, raw json.RawMessage,
 ) (types.CiString36, bool) {
 	return textOf("CiString(36)", "Types, CiString", types.NewCiString36)(dec, path, raw)
+}
+
+// readCiString39 reads the type CiString39.
+func readCiString39(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CiString39, bool) {
+	return textOf("CiString(39)", "Types, CiString", types.NewCiString39)(dec, path, raw)
 }
 
 // readCiString4 reads the type CiString4.
@@ -114,6 +682,129 @@ func readCiString48(
 	dec *decoder, path string, raw json.RawMessage,
 ) (types.CiString48, bool) {
 	return textOf("CiString(48)", "Types, CiString", types.NewCiString48)(dec, path, raw)
+}
+
+// readClearProfileResult reads the type ClearProfileResult.
+func readClearProfileResult(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ClearProfileResult, bool) {
+	obj, ok := dec.openObject(path, raw, "ClearProfileResult", "Charging Profiles, ClearProfileResult class")
+	if !ok {
+		return types.ClearProfileResult{}, false
+	}
+
+	return build(obj, types.ClearProfileResultFields{
+		Result: required(obj, "result", readChargingProfileResultType),
+	}, types.NewClearProfileResult)
+}
+
+// writeClearProfileResult writes the class ClearProfileResult.
+func writeClearProfileResult(buf []byte, value types.ClearProfileResult) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "result", value.Result(), appendString)
+
+	return obj.end()
+}
+
+// readClientInfo reads the type ClientInfo.
+func readClientInfo(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ClientInfo, bool) {
+	obj, ok := dec.openObject(path, raw, "ClientInfo", "Hub Client Info, ClientInfo class")
+	if !ok {
+		return types.ClientInfo{}, false
+	}
+
+	return build(obj, types.ClientInfoFields{
+		PartyId:     required(obj, "party_id", readCiString3),
+		CountryCode: required(obj, "country_code", readCiString2),
+		Role:        required(obj, "role", readRole),
+		Status:      required(obj, "status", readConnectionStatus),
+		LastUpdated: required(obj, "last_updated", readDateTime),
+	}, types.NewClientInfo)
+}
+
+// writeClientInfo writes the class ClientInfo.
+func writeClientInfo(buf []byte, value types.ClientInfo) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "party_id", value.PartyId(), appendString)
+	writeRequired(obj, "country_code", value.CountryCode(), appendString)
+	writeRequired(obj, "role", value.Role(), appendString)
+	writeRequired(obj, "status", value.Status(), appendString)
+	writeRequired(obj, "last_updated", value.LastUpdated(), appendString)
+
+	return obj.end()
+}
+
+// readCommandResponse reads the type CommandResponse.
+func readCommandResponse(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CommandResponse, bool) {
+	obj, ok := dec.openObject(path, raw, "CommandResponse", "Commands, CommandResponse class")
+	if !ok {
+		return types.CommandResponse{}, false
+	}
+
+	return build(obj, types.CommandResponseFields{
+		Result:  required(obj, "result", readCommandResponseType),
+		Timeout: required(obj, "timeout", readInt),
+		Message: optionalList(obj, "message", readDisplayText),
+	}, types.NewCommandResponse)
+}
+
+// writeCommandResponse writes the class CommandResponse.
+func writeCommandResponse(buf []byte, value types.CommandResponse) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "result", value.Result(), appendString)
+	writeRequired(obj, "timeout", value.Timeout(), appendInt)
+	writeOptionalList(obj, "message", value.Message(), writeDisplayText)
+
+	return obj.end()
+}
+
+// readCommandResponseType reads the type CommandResponseType.
+func readCommandResponseType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CommandResponseType, bool) {
+	return textOf("CommandResponseType", "Commands, CommandResponseType enum", types.ParseCommandResponseType)(dec, path, raw)
+}
+
+// readCommandResult reads the type CommandResult.
+func readCommandResult(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CommandResult, bool) {
+	obj, ok := dec.openObject(path, raw, "CommandResult", "Commands, CommandResult class")
+	if !ok {
+		return types.CommandResult{}, false
+	}
+
+	return build(obj, types.CommandResultFields{
+		Result:  required(obj, "result", readCommandResultType),
+		Message: optionalList(obj, "message", readDisplayText),
+	}, types.NewCommandResult)
+}
+
+// writeCommandResult writes the class CommandResult.
+func writeCommandResult(buf []byte, value types.CommandResult) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "result", value.Result(), appendString)
+	writeOptionalList(obj, "message", value.Message(), writeDisplayText)
+
+	return obj.end()
+}
+
+// readCommandResultType reads the type CommandResultType.
+func readCommandResultType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CommandResultType, bool) {
+	return textOf("CommandResultType", "Commands, CommandResultType enum", types.ParseCommandResultType)(dec, path, raw)
+}
+
+// readConnectionStatus reads the type ConnectionStatus.
+func readConnectionStatus(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ConnectionStatus, bool) {
+	return textOf("ConnectionStatus", "Hub Client Info, ConnectionStatus enum", types.ParseConnectionStatus)(dec, path, raw)
 }
 
 // readConnector reads the type Connector.
@@ -184,6 +875,13 @@ func readDateTime(
 	dec *decoder, path string, raw json.RawMessage,
 ) (types.DateTime, bool) {
 	return textOf("DateTime", "Types, DateTime", types.NewDateTime)(dec, path, raw)
+}
+
+// readDayOfWeek reads the type DayOfWeek.
+func readDayOfWeek(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.DayOfWeek, bool) {
+	return textOf("DayOfWeek", "Tariffs, DayOfWeek enum", types.ParseDayOfWeek)(dec, path, raw)
 }
 
 // readDisplayText reads the type DisplayText.
@@ -289,6 +987,30 @@ func readEVSEPosition(
 	dec *decoder, path string, raw json.RawMessage,
 ) (types.EVSEPosition, bool) {
 	return textOf("EVSEPosition", "Locations, EVSEPosition enum", types.ParseEVSEPosition)(dec, path, raw)
+}
+
+// readEnergyContract reads the type EnergyContract.
+func readEnergyContract(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.EnergyContract, bool) {
+	obj, ok := dec.openObject(path, raw, "EnergyContract", "Tokens, EnergyContract class")
+	if !ok {
+		return types.EnergyContract{}, false
+	}
+
+	return build(obj, types.EnergyContractFields{
+		SupplierName: required(obj, "supplier_name", readString64),
+		ContractId:   optional(obj, "contract_id", readString64),
+	}, types.NewEnergyContract)
+}
+
+// writeEnergyContract writes the class EnergyContract.
+func writeEnergyContract(buf []byte, value types.EnergyContract) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "supplier_name", value.SupplierName(), appendString)
+	writeOptional(obj, "contract_id", value.ContractId(), appendString)
+
+	return obj.end()
 }
 
 // readEnergyMix reads the type EnergyMix.
@@ -505,6 +1227,38 @@ func readImageCategory(
 	return textOf("ImageCategory", "Locations, ImageCategory OpenEnum", types.ParseImageCategory)(dec, path, raw)
 }
 
+// readInvoiceReconciliationRecord reads the type InvoiceReconciliationRecord.
+func readInvoiceReconciliationRecord(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.InvoiceReconciliationRecord, bool) {
+	obj, ok := dec.openObject(path, raw, "InvoiceReconciliationRecord", "Invoice Reconciliation, InvoiceReconciliationRecord class")
+	if !ok {
+		return types.InvoiceReconciliationRecord{}, false
+	}
+
+	return build(obj, types.InvoiceReconciliationRecordFields{
+		CountryCode: required(obj, "country_code", readCiString2),
+		PartyId:     required(obj, "party_id", readCiString3),
+		Id:          required(obj, "id", readCiString36),
+		InvoiceId:   required(obj, "invoice_id", readCiString255),
+		Cdrs:        requiredList(obj, "cdrs", readCiString36),
+		LastUpdated: required(obj, "last_updated", readDateTime),
+	}, types.NewInvoiceReconciliationRecord)
+}
+
+// writeInvoiceReconciliationRecord writes the class InvoiceReconciliationRecord.
+func writeInvoiceReconciliationRecord(buf []byte, value types.InvoiceReconciliationRecord) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "country_code", value.CountryCode(), appendString)
+	writeRequired(obj, "party_id", value.PartyId(), appendString)
+	writeRequired(obj, "id", value.Id(), appendString)
+	writeRequired(obj, "invoice_id", value.InvoiceId(), appendString)
+	writeRequiredList(obj, "cdrs", value.Cdrs(), appendString)
+	writeRequired(obj, "last_updated", value.LastUpdated(), appendString)
+
+	return obj.end()
+}
+
 // readLocation reads the type Location.
 func readLocation(
 	dec *decoder, path string, raw json.RawMessage,
@@ -577,6 +1331,30 @@ func writeLocation(buf []byte, value types.Location) []byte {
 	writeOptional(obj, "energy_mix", value.EnergyMix(), writeEnergyMix)
 	writeOptional(obj, "help_phone", value.HelpPhone(), appendString)
 	writeRequired(obj, "last_updated", value.LastUpdated(), appendString)
+
+	return obj.end()
+}
+
+// readLocationReferences reads the type LocationReferences.
+func readLocationReferences(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.LocationReferences, bool) {
+	obj, ok := dec.openObject(path, raw, "LocationReferences", "Tokens, LocationReferences class")
+	if !ok {
+		return types.LocationReferences{}, false
+	}
+
+	return build(obj, types.LocationReferencesFields{
+		LocationId: required(obj, "location_id", readCiString36),
+		EvseUids:   optionalList(obj, "evse_uids", readCiString36),
+	}, types.NewLocationReferences)
+}
+
+// writeLocationReferences writes the class LocationReferences.
+func writeLocationReferences(buf []byte, value types.LocationReferences) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "location_id", value.LocationId(), appendString)
+	writeOptionalList(obj, "evse_uids", value.EvseUids(), appendString)
 
 	return obj.end()
 }
@@ -671,6 +1449,89 @@ func readPowerType(
 	return textOf("PowerType", "Locations, PowerType enum", types.ParsePowerType)(dec, path, raw)
 }
 
+// readPrice reads the type Price.
+func readPrice(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.Price, bool) {
+	obj, ok := dec.openObject(path, raw, "Price", "Types, Price class")
+	if !ok {
+		return types.Price{}, false
+	}
+
+	return build(obj, types.PriceFields{
+		BeforeTaxes: required(obj, "before_taxes", readNumber),
+		Taxes:       optionalList(obj, "taxes", readTaxAmount),
+	}, types.NewPrice)
+}
+
+// writePrice writes the class Price.
+func writePrice(buf []byte, value types.Price) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "before_taxes", value.BeforeTaxes(), appendNumber)
+	writeOptionalList(obj, "taxes", value.Taxes(), writeTaxAmount)
+
+	return obj.end()
+}
+
+// readPriceComponent reads the type PriceComponent.
+func readPriceComponent(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.PriceComponent, bool) {
+	obj, ok := dec.openObject(path, raw, "PriceComponent", "Tariffs, PriceComponent class")
+	if !ok {
+		return types.PriceComponent{}, false
+	}
+
+	return build(obj, types.PriceComponentFields{
+		Type:     required(obj, "type", readTariffDimensionType),
+		Price:    required(obj, "price", readNumber),
+		Vat:      optional(obj, "vat", readNumber),
+		StepSize: required(obj, "step_size", readInt),
+	}, types.NewPriceComponent)
+}
+
+// writePriceComponent writes the class PriceComponent.
+func writePriceComponent(buf []byte, value types.PriceComponent) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "type", value.Type(), appendString)
+	writeRequired(obj, "price", value.Price(), appendNumber)
+	writeOptional(obj, "vat", value.Vat(), appendNumber)
+	writeRequired(obj, "step_size", value.StepSize(), appendInt)
+
+	return obj.end()
+}
+
+// readPriceLimit reads the type PriceLimit.
+func readPriceLimit(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.PriceLimit, bool) {
+	obj, ok := dec.openObject(path, raw, "PriceLimit", "Tariffs, PriceLimit class")
+	if !ok {
+		return types.PriceLimit{}, false
+	}
+
+	return build(obj, types.PriceLimitFields{
+		BeforeTaxes: required(obj, "before_taxes", readNumber),
+		AfterTaxes:  optional(obj, "after_taxes", readNumber),
+	}, types.NewPriceLimit)
+}
+
+// writePriceLimit writes the class PriceLimit.
+func writePriceLimit(buf []byte, value types.PriceLimit) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "before_taxes", value.BeforeTaxes(), appendNumber)
+	writeOptional(obj, "after_taxes", value.AfterTaxes(), appendNumber)
+
+	return obj.end()
+}
+
+// readProfileType reads the type ProfileType.
+func readProfileType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ProfileType, bool) {
+	return textOf("ProfileType", "Sessions, ProfileType enum", types.ParseProfileType)(dec, path, raw)
+}
+
 // readPublishTokenType reads the type PublishTokenType.
 func readPublishTokenType(
 	dec *decoder, path string, raw json.RawMessage,
@@ -727,6 +1588,229 @@ func writeRegularHours(buf []byte, value types.RegularHours) []byte {
 	return obj.end()
 }
 
+// readReservationRestrictionType reads the type ReservationRestrictionType.
+func readReservationRestrictionType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ReservationRestrictionType, bool) {
+	return textOf("ReservationRestrictionType", "Tariffs, ReservationRestrictionType enum", types.ParseReservationRestrictionType)(dec, path, raw)
+}
+
+// readReserveNow reads the type ReserveNow.
+func readReserveNow(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ReserveNow, bool) {
+	obj, ok := dec.openObject(path, raw, "ReserveNow", "Commands, ReserveNow class")
+	if !ok {
+		return types.ReserveNow{}, false
+	}
+
+	return build(obj, types.ReserveNowFields{
+		ResponseUrl:            required(obj, "response_url", readURL),
+		Token:                  required(obj, "token", readToken),
+		ExpiryDate:             required(obj, "expiry_date", readDateTime),
+		ReservationId:          required(obj, "reservation_id", readCiString36),
+		LocationId:             required(obj, "location_id", readCiString36),
+		EvseUid:                optional(obj, "evse_uid", readCiString36),
+		AuthorizationReference: optional(obj, "authorization_reference", readCiString36),
+	}, types.NewReserveNow)
+}
+
+// writeReserveNow writes the class ReserveNow.
+func writeReserveNow(buf []byte, value types.ReserveNow) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "response_url", value.ResponseUrl(), appendString)
+	writeRequired(obj, "token", value.Token(), writeToken)
+	writeRequired(obj, "expiry_date", value.ExpiryDate(), appendString)
+	writeRequired(obj, "reservation_id", value.ReservationId(), appendString)
+	writeRequired(obj, "location_id", value.LocationId(), appendString)
+	writeOptional(obj, "evse_uid", value.EvseUid(), appendString)
+	writeOptional(obj, "authorization_reference", value.AuthorizationReference(), appendString)
+
+	return obj.end()
+}
+
+// readRole reads the type Role.
+func readRole(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.Role, bool) {
+	return textOf("Role", "Types, Role enum", types.ParseRole)(dec, path, raw)
+}
+
+// readSession reads the type Session.
+func readSession(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.Session, bool) {
+	obj, ok := dec.openObject(path, raw, "Session", "Sessions, Session class")
+	if !ok {
+		return types.Session{}, false
+	}
+
+	return build(obj, types.SessionFields{
+		CountryCode:            required(obj, "country_code", readCiString2),
+		PartyId:                required(obj, "party_id", readCiString3),
+		Id:                     required(obj, "id", readCiString36),
+		StartDateTime:          required(obj, "start_date_time", readDateTime),
+		EndDateTime:            optional(obj, "end_date_time", readDateTime),
+		Kwh:                    required(obj, "kwh", readNumber),
+		CdrToken:               required(obj, "cdr_token", readCdrToken),
+		AuthMethod:             required(obj, "auth_method", readAuthMethod),
+		AuthorizationReference: optional(obj, "authorization_reference", readCiString36),
+		LocationId:             required(obj, "location_id", readCiString36),
+		EvseUid:                required(obj, "evse_uid", readCiString36),
+		ConnectorId:            required(obj, "connector_id", readCiString36),
+		MeterId:                optional(obj, "meter_id", readString255),
+		Currency:               required(obj, "currency", readString3),
+		ChargingPeriods:        optionalList(obj, "charging_periods", readChargingPeriod),
+		TotalCost:              optional(obj, "total_cost", readPrice),
+		Status:                 required(obj, "status", readSessionStatus),
+		LastUpdated:            required(obj, "last_updated", readDateTime),
+	}, types.NewSession)
+}
+
+// writeSession writes the class Session.
+func writeSession(buf []byte, value types.Session) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "country_code", value.CountryCode(), appendString)
+	writeRequired(obj, "party_id", value.PartyId(), appendString)
+	writeRequired(obj, "id", value.Id(), appendString)
+	writeRequired(obj, "start_date_time", value.StartDateTime(), appendString)
+	writeOptional(obj, "end_date_time", value.EndDateTime(), appendString)
+	writeRequired(obj, "kwh", value.Kwh(), appendNumber)
+	writeRequired(obj, "cdr_token", value.CdrToken(), writeCdrToken)
+	writeRequired(obj, "auth_method", value.AuthMethod(), appendString)
+	writeOptional(obj, "authorization_reference", value.AuthorizationReference(), appendString)
+	writeRequired(obj, "location_id", value.LocationId(), appendString)
+	writeRequired(obj, "evse_uid", value.EvseUid(), appendString)
+	writeRequired(obj, "connector_id", value.ConnectorId(), appendString)
+	writeOptional(obj, "meter_id", value.MeterId(), appendString)
+	writeRequired(obj, "currency", value.Currency(), appendString)
+	writeOptionalList(obj, "charging_periods", value.ChargingPeriods(), writeChargingPeriod)
+	writeOptional(obj, "total_cost", value.TotalCost(), writePrice)
+	writeRequired(obj, "status", value.Status(), appendString)
+	writeRequired(obj, "last_updated", value.LastUpdated(), appendString)
+
+	return obj.end()
+}
+
+// readSessionStatus reads the type SessionStatus.
+func readSessionStatus(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.SessionStatus, bool) {
+	return textOf("SessionStatus", "Sessions, SessionStatus enum", types.ParseSessionStatus)(dec, path, raw)
+}
+
+// readSetChargingProfile reads the type SetChargingProfile.
+func readSetChargingProfile(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.SetChargingProfile, bool) {
+	obj, ok := dec.openObject(path, raw, "SetChargingProfile", "Charging Profiles, SetChargingProfile class")
+	if !ok {
+		return types.SetChargingProfile{}, false
+	}
+
+	return build(obj, types.SetChargingProfileFields{
+		ChargingProfile: required(obj, "charging_profile", readChargingProfile),
+		ResponseUrl:     required(obj, "response_url", readURL),
+	}, types.NewSetChargingProfile)
+}
+
+// writeSetChargingProfile writes the class SetChargingProfile.
+func writeSetChargingProfile(buf []byte, value types.SetChargingProfile) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "charging_profile", value.ChargingProfile(), writeChargingProfile)
+	writeRequired(obj, "response_url", value.ResponseUrl(), appendString)
+
+	return obj.end()
+}
+
+// readSignedData reads the type SignedData.
+func readSignedData(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.SignedData, bool) {
+	obj, ok := dec.openObject(path, raw, "SignedData", "CDRs, SignedData class")
+	if !ok {
+		return types.SignedData{}, false
+	}
+
+	return build(obj, types.SignedDataFields{
+		EncodingMethod:        required(obj, "encoding_method", readCiString36),
+		EncodingMethodVersion: optional(obj, "encoding_method_version", readInt),
+		PublicKey:             optional(obj, "public_key", readString512),
+		SignedValues:          requiredList(obj, "signed_values", readSignedValue),
+		Url:                   optional(obj, "url", readString512),
+	}, types.NewSignedData)
+}
+
+// writeSignedData writes the class SignedData.
+func writeSignedData(buf []byte, value types.SignedData) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "encoding_method", value.EncodingMethod(), appendString)
+	writeOptional(obj, "encoding_method_version", value.EncodingMethodVersion(), appendInt)
+	writeOptional(obj, "public_key", value.PublicKey(), appendString)
+	writeRequiredList(obj, "signed_values", value.SignedValues(), writeSignedValue)
+	writeOptional(obj, "url", value.Url(), appendString)
+
+	return obj.end()
+}
+
+// readSignedValue reads the type SignedValue.
+func readSignedValue(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.SignedValue, bool) {
+	obj, ok := dec.openObject(path, raw, "SignedValue", "CDRs, SignedValue class")
+	if !ok {
+		return types.SignedValue{}, false
+	}
+
+	return build(obj, types.SignedValueFields{
+		Nature:     required(obj, "nature", readCiString32),
+		PlainData:  required(obj, "plain_data", readString5000),
+		SignedData: required(obj, "signed_data", readString5000),
+	}, types.NewSignedValue)
+}
+
+// writeSignedValue writes the class SignedValue.
+func writeSignedValue(buf []byte, value types.SignedValue) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "nature", value.Nature(), appendString)
+	writeRequired(obj, "plain_data", value.PlainData(), appendString)
+	writeRequired(obj, "signed_data", value.SignedData(), appendString)
+
+	return obj.end()
+}
+
+// readStartSession reads the type StartSession.
+func readStartSession(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.StartSession, bool) {
+	obj, ok := dec.openObject(path, raw, "StartSession", "Commands, StartSession class")
+	if !ok {
+		return types.StartSession{}, false
+	}
+
+	return build(obj, types.StartSessionFields{
+		ResponseUrl:            required(obj, "response_url", readURL),
+		Token:                  required(obj, "token", readToken),
+		LocationId:             required(obj, "location_id", readCiString36),
+		EvseUid:                optional(obj, "evse_uid", readCiString36),
+		ConnectorId:            optional(obj, "connector_id", readCiString36),
+		AuthorizationReference: optional(obj, "authorization_reference", readCiString36),
+	}, types.NewStartSession)
+}
+
+// writeStartSession writes the class StartSession.
+func writeStartSession(buf []byte, value types.StartSession) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "response_url", value.ResponseUrl(), appendString)
+	writeRequired(obj, "token", value.Token(), writeToken)
+	writeRequired(obj, "location_id", value.LocationId(), appendString)
+	writeOptional(obj, "evse_uid", value.EvseUid(), appendString)
+	writeOptional(obj, "connector_id", value.ConnectorId(), appendString)
+	writeOptional(obj, "authorization_reference", value.AuthorizationReference(), appendString)
+
+	return obj.end()
+}
+
 // readStatus reads the type Status.
 func readStatus(
 	dec *decoder, path string, raw json.RawMessage,
@@ -758,6 +1842,37 @@ func writeStatusSchedule(buf []byte, value types.StatusSchedule) []byte {
 	writeRequired(obj, "status", value.Status(), appendString)
 
 	return obj.end()
+}
+
+// readStopSession reads the type StopSession.
+func readStopSession(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.StopSession, bool) {
+	obj, ok := dec.openObject(path, raw, "StopSession", "Commands, StopSession class")
+	if !ok {
+		return types.StopSession{}, false
+	}
+
+	return build(obj, types.StopSessionFields{
+		ResponseUrl: required(obj, "response_url", readURL),
+		SessionId:   required(obj, "session_id", readCiString36),
+	}, types.NewStopSession)
+}
+
+// writeStopSession writes the class StopSession.
+func writeStopSession(buf []byte, value types.StopSession) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "response_url", value.ResponseUrl(), appendString)
+	writeRequired(obj, "session_id", value.SessionId(), appendString)
+
+	return obj.end()
+}
+
+// readString reads the type String.
+func readString(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String, bool) {
+	return textOf("string", "Types, string", types.NewString)(dec, path, raw)
 }
 
 // readString10 reads the type String10.
@@ -802,6 +1917,13 @@ func readString2(
 	return textOf("string(2)", "Types, string", types.NewString2)(dec, path, raw)
 }
 
+// readString20 reads the type String20.
+func readString20(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String20, bool) {
+	return textOf("string(20)", "Types, string", types.NewString20)(dec, path, raw)
+}
+
 // readString255 reads the type String255.
 func readString255(
 	dec *decoder, path string, raw json.RawMessage,
@@ -844,6 +1966,13 @@ func readString50(
 	return textOf("string(50)", "Types, string", types.NewString50)(dec, path, raw)
 }
 
+// readString5000 reads the type String5000.
+func readString5000(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String5000, bool) {
+	return textOf("string(5000)", "Types, string", types.NewString5000)(dec, path, raw)
+}
+
 // readString512 reads the type String512.
 func readString512(
 	dec *decoder, path string, raw json.RawMessage,
@@ -856,6 +1985,225 @@ func readString64(
 	dec *decoder, path string, raw json.RawMessage,
 ) (types.String64, bool) {
 	return textOf("string(64)", "Types, string", types.NewString64)(dec, path, raw)
+}
+
+// readTariff reads the type Tariff.
+func readTariff(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.Tariff, bool) {
+	obj, ok := dec.openObject(path, raw, "Tariff", "Tariffs, Tariff class")
+	if !ok {
+		return types.Tariff{}, false
+	}
+
+	return build(obj, types.TariffFields{
+		CountryCode:   required(obj, "country_code", readCiString2),
+		PartyId:       required(obj, "party_id", readCiString3),
+		Id:            required(obj, "id", readCiString36),
+		Currency:      required(obj, "currency", readString3),
+		Type:          optional(obj, "type", readTariffType),
+		TariffAltText: optionalList(obj, "tariff_alt_text", readDisplayText),
+		TariffAltUrl:  optional(obj, "tariff_alt_url", readURL),
+		MinPrice:      optional(obj, "min_price", readPriceLimit),
+		MaxPrice:      optional(obj, "max_price", readPriceLimit),
+		Elements:      requiredList(obj, "elements", readTariffElement),
+		TaxIncluded:   required(obj, "tax_included", readTaxIncluded),
+		StartDateTime: optional(obj, "start_date_time", readDateTime),
+		EndDateTime:   optional(obj, "end_date_time", readDateTime),
+		EnergyMix:     optional(obj, "energy_mix", readEnergyMix),
+		LastUpdated:   required(obj, "last_updated", readDateTime),
+	}, types.NewTariff)
+}
+
+// writeTariff writes the class Tariff.
+func writeTariff(buf []byte, value types.Tariff) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "country_code", value.CountryCode(), appendString)
+	writeRequired(obj, "party_id", value.PartyId(), appendString)
+	writeRequired(obj, "id", value.Id(), appendString)
+	writeRequired(obj, "currency", value.Currency(), appendString)
+	writeOptional(obj, "type", value.Type(), appendString)
+	writeOptionalList(obj, "tariff_alt_text", value.TariffAltText(), writeDisplayText)
+	writeOptional(obj, "tariff_alt_url", value.TariffAltUrl(), appendString)
+	writeOptional(obj, "min_price", value.MinPrice(), writePriceLimit)
+	writeOptional(obj, "max_price", value.MaxPrice(), writePriceLimit)
+	writeRequiredList(obj, "elements", value.Elements(), writeTariffElement)
+	writeRequired(obj, "tax_included", value.TaxIncluded(), appendString)
+	writeOptional(obj, "start_date_time", value.StartDateTime(), appendString)
+	writeOptional(obj, "end_date_time", value.EndDateTime(), appendString)
+	writeOptional(obj, "energy_mix", value.EnergyMix(), writeEnergyMix)
+	writeRequired(obj, "last_updated", value.LastUpdated(), appendString)
+
+	return obj.end()
+}
+
+// readTariffDimensionType reads the type TariffDimensionType.
+func readTariffDimensionType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.TariffDimensionType, bool) {
+	return textOf("TariffDimensionType", "Tariffs, TariffDimensionType enum", types.ParseTariffDimensionType)(dec, path, raw)
+}
+
+// readTariffElement reads the type TariffElement.
+func readTariffElement(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.TariffElement, bool) {
+	obj, ok := dec.openObject(path, raw, "TariffElement", "Tariffs, TariffElement class")
+	if !ok {
+		return types.TariffElement{}, false
+	}
+
+	return build(obj, types.TariffElementFields{
+		PriceComponents: requiredList(obj, "price_components", readPriceComponent),
+		Restrictions:    optional(obj, "restrictions", readTariffRestrictions),
+	}, types.NewTariffElement)
+}
+
+// writeTariffElement writes the class TariffElement.
+func writeTariffElement(buf []byte, value types.TariffElement) []byte {
+	obj := startObject(buf)
+	writeRequiredList(obj, "price_components", value.PriceComponents(), writePriceComponent)
+	writeOptional(obj, "restrictions", value.Restrictions(), writeTariffRestrictions)
+
+	return obj.end()
+}
+
+// readTariffRestrictions reads the type TariffRestrictions.
+func readTariffRestrictions(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.TariffRestrictions, bool) {
+	obj, ok := dec.openObject(path, raw, "TariffRestrictions", "Tariffs, TariffRestrictions class")
+	if !ok {
+		return types.TariffRestrictions{}, false
+	}
+
+	return build(obj, types.TariffRestrictionsFields{
+		StartTime:   optional(obj, "start_time", readString5),
+		EndTime:     optional(obj, "end_time", readString5),
+		StartDate:   optional(obj, "start_date", readString10),
+		EndDate:     optional(obj, "end_date", readString10),
+		MinKwh:      optional(obj, "min_kwh", readNumber),
+		MaxKwh:      optional(obj, "max_kwh", readNumber),
+		MinCurrent:  optional(obj, "min_current", readNumber),
+		MaxCurrent:  optional(obj, "max_current", readNumber),
+		MinPower:    optional(obj, "min_power", readNumber),
+		MaxPower:    optional(obj, "max_power", readNumber),
+		MinDuration: optional(obj, "min_duration", readInt),
+		MaxDuration: optional(obj, "max_duration", readInt),
+		DayOfWeek:   optionalList(obj, "day_of_week", readDayOfWeek),
+		Reservation: optional(obj, "reservation", readReservationRestrictionType),
+	}, types.NewTariffRestrictions)
+}
+
+// writeTariffRestrictions writes the class TariffRestrictions.
+func writeTariffRestrictions(buf []byte, value types.TariffRestrictions) []byte {
+	obj := startObject(buf)
+	writeOptional(obj, "start_time", value.StartTime(), appendString)
+	writeOptional(obj, "end_time", value.EndTime(), appendString)
+	writeOptional(obj, "start_date", value.StartDate(), appendString)
+	writeOptional(obj, "end_date", value.EndDate(), appendString)
+	writeOptional(obj, "min_kwh", value.MinKwh(), appendNumber)
+	writeOptional(obj, "max_kwh", value.MaxKwh(), appendNumber)
+	writeOptional(obj, "min_current", value.MinCurrent(), appendNumber)
+	writeOptional(obj, "max_current", value.MaxCurrent(), appendNumber)
+	writeOptional(obj, "min_power", value.MinPower(), appendNumber)
+	writeOptional(obj, "max_power", value.MaxPower(), appendNumber)
+	writeOptional(obj, "min_duration", value.MinDuration(), appendInt)
+	writeOptional(obj, "max_duration", value.MaxDuration(), appendInt)
+	writeOptionalList(obj, "day_of_week", value.DayOfWeek(), appendString)
+	writeOptional(obj, "reservation", value.Reservation(), appendString)
+
+	return obj.end()
+}
+
+// readTariffType reads the type TariffType.
+func readTariffType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.TariffType, bool) {
+	return textOf("TariffType", "Tariffs, TariffType enum", types.ParseTariffType)(dec, path, raw)
+}
+
+// readTaxAmount reads the type TaxAmount.
+func readTaxAmount(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.TaxAmount, bool) {
+	obj, ok := dec.openObject(path, raw, "TaxAmount", "Types, TaxAmount class")
+	if !ok {
+		return types.TaxAmount{}, false
+	}
+
+	return build(obj, types.TaxAmountFields{
+		Name:          required(obj, "name", readString),
+		AccountNumber: optional(obj, "account_number", readString),
+		Percentage:    optional(obj, "percentage", readNumber),
+		Amount:        required(obj, "amount", readNumber),
+	}, types.NewTaxAmount)
+}
+
+// writeTaxAmount writes the class TaxAmount.
+func writeTaxAmount(buf []byte, value types.TaxAmount) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "name", value.Name(), appendString)
+	writeOptional(obj, "account_number", value.AccountNumber(), appendString)
+	writeOptional(obj, "percentage", value.Percentage(), appendNumber)
+	writeRequired(obj, "amount", value.Amount(), appendNumber)
+
+	return obj.end()
+}
+
+// readTaxIncluded reads the type TaxIncluded.
+func readTaxIncluded(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.TaxIncluded, bool) {
+	return textOf("TaxIncluded", "Tariffs, TaxIncluded enum", types.ParseTaxIncluded)(dec, path, raw)
+}
+
+// readToken reads the type Token.
+func readToken(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.Token, bool) {
+	obj, ok := dec.openObject(path, raw, "Token", "Tokens, Token class")
+	if !ok {
+		return types.Token{}, false
+	}
+
+	return build(obj, types.TokenFields{
+		CountryCode:        required(obj, "country_code", readCiString2),
+		PartyId:            required(obj, "party_id", readCiString3),
+		Uid:                required(obj, "uid", readCiString36),
+		Type:               required(obj, "type", readTokenType),
+		ContractId:         required(obj, "contract_id", readCiString36),
+		VisualNumber:       optional(obj, "visual_number", readString64),
+		Issuer:             required(obj, "issuer", readString64),
+		GroupId:            optional(obj, "group_id", readCiString36),
+		Valid:              required(obj, "valid", readBool),
+		Whitelist:          required(obj, "whitelist", readWhitelistType),
+		Language:           optional(obj, "language", readString2),
+		DefaultProfileType: optional(obj, "default_profile_type", readProfileType),
+		EnergyContract:     optional(obj, "energy_contract", readEnergyContract),
+		LastUpdated:        required(obj, "last_updated", readDateTime),
+	}, types.NewToken)
+}
+
+// writeToken writes the class Token.
+func writeToken(buf []byte, value types.Token) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "country_code", value.CountryCode(), appendString)
+	writeRequired(obj, "party_id", value.PartyId(), appendString)
+	writeRequired(obj, "uid", value.Uid(), appendString)
+	writeRequired(obj, "type", value.Type(), appendString)
+	writeRequired(obj, "contract_id", value.ContractId(), appendString)
+	writeOptional(obj, "visual_number", value.VisualNumber(), appendString)
+	writeRequired(obj, "issuer", value.Issuer(), appendString)
+	writeOptional(obj, "group_id", value.GroupId(), appendString)
+	writeRequired(obj, "valid", value.Valid(), appendBool)
+	writeRequired(obj, "whitelist", value.Whitelist(), appendString)
+	writeOptional(obj, "language", value.Language(), appendString)
+	writeOptional(obj, "default_profile_type", value.DefaultProfileType(), appendString)
+	writeOptional(obj, "energy_contract", value.EnergyContract(), writeEnergyContract)
+	writeRequired(obj, "last_updated", value.LastUpdated(), appendString)
+
+	return obj.end()
 }
 
 // readTokenType reads the type TokenType.
@@ -872,9 +2220,44 @@ func readURL(
 	return textOf("URL", "Types, URL", types.NewURL)(dec, path, raw)
 }
 
+// readUnlockConnector reads the type UnlockConnector.
+func readUnlockConnector(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.UnlockConnector, bool) {
+	obj, ok := dec.openObject(path, raw, "UnlockConnector", "Commands, UnlockConnector class")
+	if !ok {
+		return types.UnlockConnector{}, false
+	}
+
+	return build(obj, types.UnlockConnectorFields{
+		ResponseUrl: required(obj, "response_url", readURL),
+		LocationId:  required(obj, "location_id", readCiString36),
+		EvseUid:     required(obj, "evse_uid", readCiString36),
+		ConnectorId: required(obj, "connector_id", readCiString36),
+	}, types.NewUnlockConnector)
+}
+
+// writeUnlockConnector writes the class UnlockConnector.
+func writeUnlockConnector(buf []byte, value types.UnlockConnector) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "response_url", value.ResponseUrl(), appendString)
+	writeRequired(obj, "location_id", value.LocationId(), appendString)
+	writeRequired(obj, "evse_uid", value.EvseUid(), appendString)
+	writeRequired(obj, "connector_id", value.ConnectorId(), appendString)
+
+	return obj.end()
+}
+
 // readVehicleType reads the type VehicleType.
 func readVehicleType(
 	dec *decoder, path string, raw json.RawMessage,
 ) (types.VehicleType, bool) {
 	return textOf("VehicleType", "Locations, VehicleType OpenEnum", types.ParseVehicleType)(dec, path, raw)
+}
+
+// readWhitelistType reads the type WhitelistType.
+func readWhitelistType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.WhitelistType, bool) {
+	return textOf("WhitelistType", "Tokens, WhitelistType enum", types.ParseWhitelistType)(dec, path, raw)
 }

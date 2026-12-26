@@ -11,7 +11,17 @@ import (
 // Object lists the classes that [Decode] and [Encode] can read and write.
 type Object interface {
 	Credentials | Version | VersionDetails |
-		types.Location | types.EVSE | types.Connector
+		types.Location | types.EVSE | types.Connector |
+		types.Token | types.AuthorizationInfo | types.LocationReferences |
+		types.Tariff | types.Session | types.ChargingPreferences |
+		types.ChargingPreferencesResponse | types.CDR |
+		types.CancelReservation | types.ReserveNow | types.StartSession |
+		types.StopSession | types.UnlockConnector | types.CommandResponse |
+		types.CommandResult | types.SetChargingProfile |
+		types.ActiveChargingProfile | types.ChargingProfileResponse |
+		types.ActiveChargingProfileResult | types.ChargingProfileResult |
+		types.ClearProfileResult | types.ClientInfo |
+		types.InvoiceReconciliationRecord
 }
 
 // Decoded is an object that [Decode] has read.
@@ -38,30 +48,26 @@ type codec[T any] struct {
 	write valueWriter[T]
 }
 
-// codecs returns the codec of each class in [Object].
-func codecs() []any {
-	return []any{
-		codec[Credentials]{read: readCredentials, write: writeCredentials},
-		codec[Version]{read: readVersion, write: writeVersion},
-		codec[VersionDetails]{
-			read: readVersionDetails, write: writeVersionDetails,
-		},
-		codec[types.Location]{read: readLocation, write: writeLocation},
-		codec[types.EVSE]{read: readEVSE, write: writeEVSE},
-		codec[types.Connector]{read: readConnector, write: writeConnector},
-	}
-}
-
 // codecOf returns the codec of T.
 func codecOf[T Object]() codec[T] {
-	var result codec[T]
+	var found any
 
-	for _, each := range codecs() {
-		found, ok := each.(codec[T])
-		if ok {
-			result = found
+	switch class := any((*T)(nil)).(type) {
+	case *Credentials:
+		found = codec[Credentials]{
+			read: readCredentials, write: writeCredentials,
 		}
+	case *Version:
+		found = codec[Version]{read: readVersion, write: writeVersion}
+	case *VersionDetails:
+		found = codec[VersionDetails]{
+			read: readVersionDetails, write: writeVersionDetails,
+		}
+	default:
+		found = typesCodec(class)
 	}
+
+	result, _ := found.(codec[T]) //nolint:revive // It is the codec of T.
 
 	return result
 }

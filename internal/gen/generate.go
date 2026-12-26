@@ -25,9 +25,18 @@ func Classes(ctx context.Context) ([]byte, error) {
 	return generate(os.DirFS(strings.TrimSpace(string(dir))), roots())
 }
 
-// roots returns the names of the classes to generate.
+// roots returns the names of the types that Object lists.
 func roots() []string {
-	return []string{"BusinessDetails", "Location"}
+	return []string{
+		"Location", "EVSE", "Connector", "Token", "AuthorizationInfo",
+		"LocationReferences", "Tariff", "Session", "ChargingPreferences",
+		"ChargingPreferencesResponse", "CDR", "CancelReservation",
+		"ReserveNow", "StartSession", "StopSession", "UnlockConnector",
+		"CommandResponse", "CommandResult", "SetChargingProfile",
+		"ActiveChargingProfile", "ChargingProfileResponse",
+		"ActiveChargingProfileResult", "ChargingProfileResult",
+		"ClearProfileResult", "ClientInfo", "InvoiceReconciliationRecord",
+	}
 }
 
 // generate returns the Go code for the classes in names. source is the folder
@@ -38,5 +47,5 @@ func generate(source fs.FS, names []string) ([]byte, error) {
 		return nil, err
 	}
 
-	return render(found)
+	return render(found, names)
 }

@@ -76,7 +76,7 @@ func readCredentials(
 	}
 
 	return build(obj, Credentials{
-		Token:    required(obj, tokenField, readToken),
+		Token:    required(obj, tokenField, readCredentialsToken),
 		Url:      required(obj, urlField, readURL),
 		HubParty: optional(obj, hubPartyIdField, readHubParty),
 		Roles:    requiredList(obj, rolesField, readCredentialsRole),
@@ -104,8 +104,8 @@ func maskUnless(start byte, raw json.RawMessage) json.RawMessage {
 	return json.RawMessage(mask(string(raw)))
 }
 
-// readToken reads the credentials token.
-func readToken(
+// readCredentialsToken reads the credentials token.
+func readCredentialsToken(
 	dec *decoder,
 	path string,
 	raw json.RawMessage,
