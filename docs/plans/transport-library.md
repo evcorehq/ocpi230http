@@ -254,7 +254,7 @@ Each task ends with `make check`, the godoc, `doc.go`, the README and a line in
   Fuzz.
 - [x] **5. Status codes and pagination.**
   Tests: the examples of the spec; inputs 2, 3 and 5 above. Fuzz.
-- [ ] **6. JSON reader and writer.** The functions for each cardinality and each
+- [x] **6. JSON reader and writer.** The functions for each cardinality and each
   base type, and `UnknownField`.
   Tests: the table of [How a field is read](#how-a-field-is-read); all faults at
   once.
