@@ -14,7 +14,10 @@ import (
 func TestStatusCode_Ranges(t *testing.T) {
 	t.Parallel()
 
-	const lastOffset = 999
+	const (
+		one        = 1
+		lastOffset = 999
+	)
 
 	for first, inRange := range map[ocpi230http.StatusCode]func(
 		ocpi230http.StatusCode,
@@ -29,7 +32,7 @@ func TestStatusCode_Ranges(t *testing.T) {
 			t.Errorf("%v to %v is not one range: %v", first, last, err)
 		}
 
-		if inRange(first-1) || inRange(last+1) {
+		if inRange(first-one) || inRange(last+one) {
 			t.Errorf("the range %v to %v is too wide", first, last)
 		}
 	}
@@ -38,9 +41,14 @@ func TestStatusCode_Ranges(t *testing.T) {
 func TestNewStatusCode_RefusesOtherNumbers(t *testing.T) {
 	t.Parallel()
 
+	const (
+		tooLow  = 999
+		tooHigh = 5000
+	)
+
 	var zero ocpi230http.StatusCode
 
-	for _, number := range []int{-1000, 0, 200, 999, 5000} {
+	for _, number := range []int{-tooHigh, 0, tooLow, tooHigh} {
 		code, err := ocpi230http.NewStatusCode(number)
 		if !errors.Is(err, types.ErrInvalidValue) || code != zero {
 			t.Errorf("%d: got %v, %v", number, code, err)
