@@ -81,10 +81,17 @@ func FuzzAppendText(f *testing.F) {
 	f.Fuzz(func(t *testing.T, text string) {
 		var got, want string
 
-		reference, _ := json.Marshal(text)
-		_ = json.Unmarshal(reference, &want)
+		reference, err := json.Marshal(text)
+		if err != nil {
+			t.Fatal(err)
+		}
 
-		err := json.Unmarshal(appendText(nil, text), &got)
+		err = json.Unmarshal(reference, &want)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		err = json.Unmarshal(appendText(nil, text), &got)
 		if err != nil || got != want {
 			t.Errorf("got %q, %v, want %q", got, err, want)
 		}
