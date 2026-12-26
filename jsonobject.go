@@ -155,8 +155,8 @@ func optionalList[T any](obj *object, name string, read valueReader[T]) []T {
 	return readList(obj.dec, joinPath(obj.path, name), raw, read)
 }
 
-// requiredList returns the field name of obj, with the cardinality "+". The
-// constructor of the class refuses an empty list.
+// requiredList returns the field name of obj, with the cardinality "+". It
+// records a fault if the list is missing or empty.
 func requiredList[T any](obj *object, name string, read valueReader[T]) []T {
 	raw := obj.take(name)
 	if raw == nil {
@@ -165,7 +165,17 @@ func requiredList[T any](obj *object, name string, read valueReader[T]) []T {
 		return nil
 	}
 
-	return readList(obj.dec, joinPath(obj.path, name), raw, read)
+	path, faults := joinPath(obj.path, name), len(obj.dec.errs)
+
+	values := readList(obj.dec, path, raw, read)
+	if len(values) == noItems && len(obj.dec.errs) == faults {
+		obj.dec.refuse(
+			path, "list", nil, "the list must have at least one item",
+			obj.section,
+		)
+	}
+
+	return values
 }
 
 // readList reads each item of raw with read.

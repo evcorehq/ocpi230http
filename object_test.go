@@ -13,11 +13,12 @@ import (
 )
 
 const (
-	noItems    = 0
-	urlField   = "url"
-	jsonNull   = "null"
-	emptyList  = "[]"
-	oneVersion = `{"version":"2.3.0","url":"https://example.com/2.3.0"}`
+	noItems      = 0
+	urlField     = "url"
+	versionField = "version"
+	jsonNull     = "null"
+	emptyList    = "[]"
+	oneVersion   = `{"version":"2.3.0","url":"https://example.com/2.3.0"}`
 )
 
 func TestDecode_ReadsWhatEncodeWrites(t *testing.T) {
@@ -47,8 +48,8 @@ func TestDecode_RefusesWrongFields(t *testing.T) {
 	for text, want := range map[string][]string{
 		emptyList:                  {""},
 		jsonNull:                   {""},
-		"{}":                       {"version", urlField},
-		`{"version":"","url":"x"}`: {"version", urlField},
+		"{}":                       {versionField, urlField},
+		`{"version":"","url":"x"}`: {versionField, urlField},
 	} {
 		got, err := ocpi230http.Decode[ocpi230http.Version](
 			json.RawMessage(text),
