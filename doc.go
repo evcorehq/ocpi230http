@@ -8,8 +8,10 @@
 // # Tokens
 //
 // A [CredentialsToken] is the secret that names the platform that calls.
-// Only [CredentialsToken.Value] returns the text: printing or logging a token
-// gives its length.
+// [ParseAuthorization] reads it from a request, and
+// [CredentialsToken.WriteAuthorization] writes it. Only
+// [CredentialsToken.Value] returns the text: printing or logging a token gives
+// its length.
 //
 // # Errors
 //

@@ -222,11 +222,11 @@ the same commands. Run `make check` before pushing.
 
 - Category: shared platform code. Coverage floor: 90%.
 - Levels: unit and functional tests. The functional tests read the copies of
-  the spec in `testdata/spec`. There is no code yet, so there is no test yet:
-  the [plan](plans/transport-library.md) adds them.
-- Fuzz targets: none yet. Owed by each parser of a header, of a query or of a
-  body.
-- Named hot paths: none yet. The [plan](plans/transport-library.md#speed) names
-  the reading of the `Authorization` header, of a response and of a Location.
-  Each one joins this list with its benchmark.
+  the spec in `testdata/spec`. There is none yet: the
+  [plan](plans/transport-library.md) adds them.
+- Fuzz targets: `FuzzParseAuthorization`. Each parser of a header, of a query or
+  of a body owes one.
+- Named hot paths: the reading of the `Authorization` header
+  (`BenchmarkParseAuthorization`). The [plan](plans/transport-library.md#speed)
+  adds the reading of a response and of a Location.
 - Database: none, so no `testdb` and no obligations registry.
