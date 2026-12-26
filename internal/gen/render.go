@@ -73,10 +73,16 @@ func typesCodec(class any) any {
 `)
 
 	for _, name := range roots {
+		writer := writerOf(found[name])
+		if found[name].kind == kindText {
+			// Go 1.26 does not infer the type of a function in a struct.
+			writer += "[types." + name + "]"
+		}
+
 		fmt.Fprintf(
 			code, "case *types.%[1]s:\nreturn codec[types.%[1]s]{"+
 				"read: read%[1]s, write: %[2]s}\n",
-			name, writerOf(found[name]),
+			name, writer,
 		)
 	}
 

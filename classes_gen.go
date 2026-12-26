@@ -30,7 +30,7 @@ func typesCodec(class any) any {
 	case *types.ChargingPreferences:
 		return codec[types.ChargingPreferences]{read: readChargingPreferences, write: writeChargingPreferences}
 	case *types.ChargingPreferencesResponse:
-		return codec[types.ChargingPreferencesResponse]{read: readChargingPreferencesResponse, write: appendString}
+		return codec[types.ChargingPreferencesResponse]{read: readChargingPreferencesResponse, write: appendString[types.ChargingPreferencesResponse]}
 	case *types.CDR:
 		return codec[types.CDR]{read: readCDR, write: writeCDR}
 	case *types.CancelReservation:

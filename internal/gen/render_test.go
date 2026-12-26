@@ -27,7 +27,7 @@ func TestRender(t *testing.T) {
 		`case *types.Cable: return codec[types.Cable]{` +
 			`read: readCable, write: writeCable}`,
 		`case *types.Plug: return codec[types.Plug]{` +
-			`read: readPlug, write: appendString}`,
+			`read: readPlug, write: appendString[types.Plug]}`,
 		`openObject(path, raw, "Cable", "Locations, Cable class")`,
 		`MaxPower: required(obj, "max_power", readNumber),`,
 		`IsNew: optional(obj, "is_new", readBool),`,
