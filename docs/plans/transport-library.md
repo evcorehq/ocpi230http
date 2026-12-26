@@ -244,7 +244,7 @@ Each task ends with `make check`, the godoc, `doc.go`, the README and a line in
 - [x] **1. Tooling.** Copy the shared files from `ocpi230types`, with the MIT
   license. Write the README and AGENTS.md.
   Check: `make check` passes on an empty package.
-- [ ] **2. Spec copies.** The four chapters, Terminology and their examples, in
+- [x] **2. Spec copies.** The four chapters, Terminology and their examples, in
   `testdata/spec`, unchanged, with the copyright notice.
 - [ ] **3. Tokens and `Authorization`.**
   Tests: both examples of the spec; no Base64; two spaces; 65 characters; no

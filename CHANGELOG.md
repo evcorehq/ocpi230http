@@ -19,5 +19,6 @@ with the section names of Conventional Changelog. The project follows
 - Adopt the testing policy in [docs/testing.md](docs/testing.md): four test
   levels, set by file name and build constraint, and a coverage floor per
   package. CI checks both.
+- Add unchanged copies of the spec chapters and examples in `testdata/spec`.
 
 [Unreleased]: https://github.com/evcorehq/ocpi230http/commits/main
