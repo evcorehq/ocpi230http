@@ -64,6 +64,13 @@
 // for each role of each party. Printing it does not show the token, but the
 // text that [Encode] returns holds it.
 //
+// # Locations
+//
+// The classes of the Locations module come from ocpi230types: [types.Location],
+// [types.EVSE] and [types.Connector]. Each one is an [Object] of its own,
+// because the module has a request for each. A PATCH request holds only the
+// fields that change, so it is not an Object.
+//
 // # Errors
 //
 // A function returns a [*types.ValidationError] of ocpi230types for a value

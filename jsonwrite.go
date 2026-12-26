@@ -127,6 +127,11 @@ func appendInt(buf []byte, value int) []byte {
 	return strconv.AppendInt(buf, int64(value), decimalBase)
 }
 
+// appendBool appends a boolean.
+func appendBool(buf []byte, value bool) []byte {
+	return strconv.AppendBool(buf, value)
+}
+
 // appendText appends text as a JSON string. It writes U+FFFD for each byte that
 // is not valid UTF-8, as encoding/json does. Unlike encoding/json, it does not
 // escape "&", so that a URL stays easy to read.

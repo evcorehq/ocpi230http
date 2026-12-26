@@ -8,6 +8,32 @@ import (
 	types "github.com/evcorehq/ocpi230types"
 )
 
+// readAdditionalGeoLocation reads the type AdditionalGeoLocation.
+func readAdditionalGeoLocation(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.AdditionalGeoLocation, bool) {
+	obj, ok := dec.openObject(path, raw, "AdditionalGeoLocation", "Locations, AdditionalGeoLocation class")
+	if !ok {
+		return types.AdditionalGeoLocation{}, false
+	}
+
+	return build(obj, types.AdditionalGeoLocationFields{
+		Latitude:  required(obj, "latitude", readString10),
+		Longitude: required(obj, "longitude", readString11),
+		Name:      optional(obj, "name", readDisplayText),
+	}, types.NewAdditionalGeoLocation)
+}
+
+// writeAdditionalGeoLocation writes the class AdditionalGeoLocation.
+func writeAdditionalGeoLocation(buf []byte, value types.AdditionalGeoLocation) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "latitude", value.Latitude(), appendString)
+	writeRequired(obj, "longitude", value.Longitude(), appendString)
+	writeOptional(obj, "name", value.Name(), writeDisplayText)
+
+	return obj.end()
+}
+
 // readBusinessDetails reads the type BusinessDetails.
 func readBusinessDetails(
 	dec *decoder, path string, raw json.RawMessage,
@@ -34,11 +60,410 @@ func writeBusinessDetails(buf []byte, value types.BusinessDetails) []byte {
 	return obj.end()
 }
 
+// readCapability reads the type Capability.
+func readCapability(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.Capability, bool) {
+	return textOf("Capability", "Locations, Capability OpenEnum", types.ParseCapability)(dec, path, raw)
+}
+
+// readCiString reads the type CiString.
+func readCiString(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CiString, bool) {
+	return textOf("CiString", "Types, CiString", types.NewCiString)(dec, path, raw)
+}
+
+// readCiString2 reads the type CiString2.
+func readCiString2(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CiString2, bool) {
+	return textOf("CiString(2)", "Types, CiString", types.NewCiString2)(dec, path, raw)
+}
+
+// readCiString25 reads the type CiString25.
+func readCiString25(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CiString25, bool) {
+	return textOf("CiString(25)", "Types, CiString", types.NewCiString25)(dec, path, raw)
+}
+
+// readCiString3 reads the type CiString3.
+func readCiString3(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CiString3, bool) {
+	return textOf("CiString(3)", "Types, CiString", types.NewCiString3)(dec, path, raw)
+}
+
+// readCiString36 reads the type CiString36.
+func readCiString36(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CiString36, bool) {
+	return textOf("CiString(36)", "Types, CiString", types.NewCiString36)(dec, path, raw)
+}
+
 // readCiString4 reads the type CiString4.
 func readCiString4(
 	dec *decoder, path string, raw json.RawMessage,
 ) (types.CiString4, bool) {
 	return textOf("CiString(4)", "Types, CiString", types.NewCiString4)(dec, path, raw)
+}
+
+// readCiString48 reads the type CiString48.
+func readCiString48(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.CiString48, bool) {
+	return textOf("CiString(48)", "Types, CiString", types.NewCiString48)(dec, path, raw)
+}
+
+// readConnector reads the type Connector.
+func readConnector(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.Connector, bool) {
+	obj, ok := dec.openObject(path, raw, "Connector", "Locations, Connector class")
+	if !ok {
+		return types.Connector{}, false
+	}
+
+	return build(obj, types.ConnectorFields{
+		Id:                 required(obj, "id", readCiString36),
+		Standard:           required(obj, "standard", readConnectorType),
+		Format:             required(obj, "format", readConnectorFormat),
+		PowerType:          required(obj, "power_type", readPowerType),
+		MaxVoltage:         required(obj, "max_voltage", readInt),
+		MaxAmperage:        required(obj, "max_amperage", readInt),
+		MaxElectricPower:   optional(obj, "max_electric_power", readInt),
+		TariffIds:          optionalList(obj, "tariff_ids", readCiString36),
+		TermsAndConditions: optional(obj, "terms_and_conditions", readURL),
+		Capabilities:       optionalList(obj, "capabilities", readConnectorCapability),
+		LastUpdated:        required(obj, "last_updated", readDateTime),
+	}, types.NewConnector)
+}
+
+// writeConnector writes the class Connector.
+func writeConnector(buf []byte, value types.Connector) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "id", value.Id(), appendString)
+	writeRequired(obj, "standard", value.Standard(), appendString)
+	writeRequired(obj, "format", value.Format(), appendString)
+	writeRequired(obj, "power_type", value.PowerType(), appendString)
+	writeRequired(obj, "max_voltage", value.MaxVoltage(), appendInt)
+	writeRequired(obj, "max_amperage", value.MaxAmperage(), appendInt)
+	writeOptional(obj, "max_electric_power", value.MaxElectricPower(), appendInt)
+	writeOptionalList(obj, "tariff_ids", value.TariffIds(), appendString)
+	writeOptional(obj, "terms_and_conditions", value.TermsAndConditions(), appendString)
+	writeOptionalList(obj, "capabilities", value.Capabilities(), appendString)
+	writeRequired(obj, "last_updated", value.LastUpdated(), appendString)
+
+	return obj.end()
+}
+
+// readConnectorCapability reads the type ConnectorCapability.
+func readConnectorCapability(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ConnectorCapability, bool) {
+	return textOf("ConnectorCapability", "Locations, ConnectorCapability OpenEnum", types.ParseConnectorCapability)(dec, path, raw)
+}
+
+// readConnectorFormat reads the type ConnectorFormat.
+func readConnectorFormat(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ConnectorFormat, bool) {
+	return textOf("ConnectorFormat", "Locations, ConnectorFormat enum", types.ParseConnectorFormat)(dec, path, raw)
+}
+
+// readConnectorType reads the type ConnectorType.
+func readConnectorType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ConnectorType, bool) {
+	return textOf("ConnectorType", "Locations, ConnectorType OpenEnum", types.ParseConnectorType)(dec, path, raw)
+}
+
+// readDateTime reads the type DateTime.
+func readDateTime(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.DateTime, bool) {
+	return textOf("DateTime", "Types, DateTime", types.NewDateTime)(dec, path, raw)
+}
+
+// readDisplayText reads the type DisplayText.
+func readDisplayText(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.DisplayText, bool) {
+	obj, ok := dec.openObject(path, raw, "DisplayText", "Types, DisplayText class")
+	if !ok {
+		return types.DisplayText{}, false
+	}
+
+	return build(obj, types.DisplayTextFields{
+		Language: required(obj, "language", readString2),
+		Text:     required(obj, "text", readString512),
+	}, types.NewDisplayText)
+}
+
+// writeDisplayText writes the class DisplayText.
+func writeDisplayText(buf []byte, value types.DisplayText) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "language", value.Language(), appendString)
+	writeRequired(obj, "text", value.Text(), appendString)
+
+	return obj.end()
+}
+
+// readEVSE reads the type EVSE.
+func readEVSE(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.EVSE, bool) {
+	obj, ok := dec.openObject(path, raw, "EVSE", "Locations, EVSE class")
+	if !ok {
+		return types.EVSE{}, false
+	}
+
+	return build(obj, types.EVSEFields{
+		Uid:                      required(obj, "uid", readCiString36),
+		EvseId:                   optional(obj, "evse_id", readCiString48),
+		Status:                   required(obj, "status", readStatus),
+		StatusSchedule:           optionalList(obj, "status_schedule", readStatusSchedule),
+		Capabilities:             optionalList(obj, "capabilities", readCapability),
+		Connectors:               requiredList(obj, "connectors", readConnector),
+		FloorLevel:               optional(obj, "floor_level", readString4),
+		Coordinates:              optional(obj, "coordinates", readGeoLocation),
+		PhysicalReference:        optional(obj, "physical_reference", readString16),
+		Directions:               optionalList(obj, "directions", readDisplayText),
+		ParkingRestrictions:      optionalList(obj, "parking_restrictions", readParkingRestriction),
+		Parking:                  optionalList(obj, "parking", readEVSEParking),
+		Images:                   optionalList(obj, "images", readImage),
+		AcceptedServiceProviders: optionalList(obj, "accepted_service_providers", readString50),
+		LastUpdated:              required(obj, "last_updated", readDateTime),
+	}, types.NewEVSE)
+}
+
+// writeEVSE writes the class EVSE.
+func writeEVSE(buf []byte, value types.EVSE) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "uid", value.Uid(), appendString)
+	writeOptional(obj, "evse_id", value.EvseId(), appendString)
+	writeRequired(obj, "status", value.Status(), appendString)
+	writeOptionalList(obj, "status_schedule", value.StatusSchedule(), writeStatusSchedule)
+	writeOptionalList(obj, "capabilities", value.Capabilities(), appendString)
+	writeRequiredList(obj, "connectors", value.Connectors(), writeConnector)
+	writeOptional(obj, "floor_level", value.FloorLevel(), appendString)
+	writeOptional(obj, "coordinates", value.Coordinates(), writeGeoLocation)
+	writeOptional(obj, "physical_reference", value.PhysicalReference(), appendString)
+	writeOptionalList(obj, "directions", value.Directions(), writeDisplayText)
+	writeOptionalList(obj, "parking_restrictions", value.ParkingRestrictions(), appendString)
+	writeOptionalList(obj, "parking", value.Parking(), writeEVSEParking)
+	writeOptionalList(obj, "images", value.Images(), writeImage)
+	writeOptionalList(obj, "accepted_service_providers", value.AcceptedServiceProviders(), appendString)
+	writeRequired(obj, "last_updated", value.LastUpdated(), appendString)
+
+	return obj.end()
+}
+
+// readEVSEParking reads the type EVSEParking.
+func readEVSEParking(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.EVSEParking, bool) {
+	obj, ok := dec.openObject(path, raw, "EVSEParking", "Locations, EVSEParking class")
+	if !ok {
+		return types.EVSEParking{}, false
+	}
+
+	return build(obj, types.EVSEParkingFields{
+		ParkingId:    required(obj, "parking_id", readCiString36),
+		EvsePosition: optional(obj, "evse_position", readEVSEPosition),
+	}, types.NewEVSEParking)
+}
+
+// writeEVSEParking writes the class EVSEParking.
+func writeEVSEParking(buf []byte, value types.EVSEParking) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "parking_id", value.ParkingId(), appendString)
+	writeOptional(obj, "evse_position", value.EvsePosition(), appendString)
+
+	return obj.end()
+}
+
+// readEVSEPosition reads the type EVSEPosition.
+func readEVSEPosition(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.EVSEPosition, bool) {
+	return textOf("EVSEPosition", "Locations, EVSEPosition enum", types.ParseEVSEPosition)(dec, path, raw)
+}
+
+// readEnergyMix reads the type EnergyMix.
+func readEnergyMix(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.EnergyMix, bool) {
+	obj, ok := dec.openObject(path, raw, "EnergyMix", "Locations, EnergyMix class")
+	if !ok {
+		return types.EnergyMix{}, false
+	}
+
+	return build(obj, types.EnergyMixFields{
+		IsGreenEnergy:     required(obj, "is_green_energy", readBool),
+		EnergySources:     optionalList(obj, "energy_sources", readEnergySource),
+		EnvironImpact:     optionalList(obj, "environ_impact", readEnvironmentalImpact),
+		SupplierName:      optional(obj, "supplier_name", readString64),
+		EnergyProductName: optional(obj, "energy_product_name", readString64),
+	}, types.NewEnergyMix)
+}
+
+// writeEnergyMix writes the class EnergyMix.
+func writeEnergyMix(buf []byte, value types.EnergyMix) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "is_green_energy", value.IsGreenEnergy(), appendBool)
+	writeOptionalList(obj, "energy_sources", value.EnergySources(), writeEnergySource)
+	writeOptionalList(obj, "environ_impact", value.EnvironImpact(), writeEnvironmentalImpact)
+	writeOptional(obj, "supplier_name", value.SupplierName(), appendString)
+	writeOptional(obj, "energy_product_name", value.EnergyProductName(), appendString)
+
+	return obj.end()
+}
+
+// readEnergySource reads the type EnergySource.
+func readEnergySource(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.EnergySource, bool) {
+	obj, ok := dec.openObject(path, raw, "EnergySource", "Locations, EnergySource class")
+	if !ok {
+		return types.EnergySource{}, false
+	}
+
+	return build(obj, types.EnergySourceFields{
+		Source:     required(obj, "source", readEnergySourceCategory),
+		Percentage: required(obj, "percentage", readNumber),
+	}, types.NewEnergySource)
+}
+
+// writeEnergySource writes the class EnergySource.
+func writeEnergySource(buf []byte, value types.EnergySource) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "source", value.Source(), appendString)
+	writeRequired(obj, "percentage", value.Percentage(), appendNumber)
+
+	return obj.end()
+}
+
+// readEnergySourceCategory reads the type EnergySourceCategory.
+func readEnergySourceCategory(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.EnergySourceCategory, bool) {
+	return textOf("EnergySourceCategory", "Locations, EnergySourceCategory enum", types.ParseEnergySourceCategory)(dec, path, raw)
+}
+
+// readEnvironmentalImpact reads the type EnvironmentalImpact.
+func readEnvironmentalImpact(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.EnvironmentalImpact, bool) {
+	obj, ok := dec.openObject(path, raw, "EnvironmentalImpact", "Locations, EnvironmentalImpact class")
+	if !ok {
+		return types.EnvironmentalImpact{}, false
+	}
+
+	return build(obj, types.EnvironmentalImpactFields{
+		Category: required(obj, "category", readEnvironmentalImpactCategory),
+		Amount:   required(obj, "amount", readNumber),
+	}, types.NewEnvironmentalImpact)
+}
+
+// writeEnvironmentalImpact writes the class EnvironmentalImpact.
+func writeEnvironmentalImpact(buf []byte, value types.EnvironmentalImpact) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "category", value.Category(), appendString)
+	writeRequired(obj, "amount", value.Amount(), appendNumber)
+
+	return obj.end()
+}
+
+// readEnvironmentalImpactCategory reads the type EnvironmentalImpactCategory.
+func readEnvironmentalImpactCategory(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.EnvironmentalImpactCategory, bool) {
+	return textOf("EnvironmentalImpactCategory", "Locations, EnvironmentalImpactCategory OpenEnum", types.ParseEnvironmentalImpactCategory)(dec, path, raw)
+}
+
+// readExceptionalPeriod reads the type ExceptionalPeriod.
+func readExceptionalPeriod(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ExceptionalPeriod, bool) {
+	obj, ok := dec.openObject(path, raw, "ExceptionalPeriod", "Locations, ExceptionalPeriod class")
+	if !ok {
+		return types.ExceptionalPeriod{}, false
+	}
+
+	return build(obj, types.ExceptionalPeriodFields{
+		PeriodBegin: required(obj, "period_begin", readDateTime),
+		PeriodEnd:   required(obj, "period_end", readDateTime),
+	}, types.NewExceptionalPeriod)
+}
+
+// writeExceptionalPeriod writes the class ExceptionalPeriod.
+func writeExceptionalPeriod(buf []byte, value types.ExceptionalPeriod) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "period_begin", value.PeriodBegin(), appendString)
+	writeRequired(obj, "period_end", value.PeriodEnd(), appendString)
+
+	return obj.end()
+}
+
+// readFacility reads the type Facility.
+func readFacility(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.Facility, bool) {
+	return textOf("Facility", "Locations, Facility OpenEnum", types.ParseFacility)(dec, path, raw)
+}
+
+// readGeoLocation reads the type GeoLocation.
+func readGeoLocation(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.GeoLocation, bool) {
+	obj, ok := dec.openObject(path, raw, "GeoLocation", "Locations, GeoLocation class")
+	if !ok {
+		return types.GeoLocation{}, false
+	}
+
+	return build(obj, types.GeoLocationFields{
+		Latitude:  required(obj, "latitude", readString10),
+		Longitude: required(obj, "longitude", readString11),
+	}, types.NewGeoLocation)
+}
+
+// writeGeoLocation writes the class GeoLocation.
+func writeGeoLocation(buf []byte, value types.GeoLocation) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "latitude", value.Latitude(), appendString)
+	writeRequired(obj, "longitude", value.Longitude(), appendString)
+
+	return obj.end()
+}
+
+// readHours reads the type Hours.
+func readHours(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.Hours, bool) {
+	obj, ok := dec.openObject(path, raw, "Hours", "Locations, Hours class")
+	if !ok {
+		return types.Hours{}, false
+	}
+
+	return build(obj, types.HoursFields{
+		Twentyfourseven:     required(obj, "twentyfourseven", readBool),
+		RegularHours:        optionalList(obj, "regular_hours", readRegularHours),
+		ExceptionalOpenings: optionalList(obj, "exceptional_openings", readExceptionalPeriod),
+		ExceptionalClosings: optionalList(obj, "exceptional_closings", readExceptionalPeriod),
+	}, types.NewHours)
+}
+
+// writeHours writes the class Hours.
+func writeHours(buf []byte, value types.Hours) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "twentyfourseven", value.Twentyfourseven(), appendBool)
+	writeOptionalList(obj, "regular_hours", value.RegularHours(), writeRegularHours)
+	writeOptionalList(obj, "exceptional_openings", value.ExceptionalOpenings(), writeExceptionalPeriod)
+	writeOptionalList(obj, "exceptional_closings", value.ExceptionalClosings(), writeExceptionalPeriod)
+
+	return obj.end()
 }
 
 // readImage reads the type Image.
@@ -80,6 +505,268 @@ func readImageCategory(
 	return textOf("ImageCategory", "Locations, ImageCategory OpenEnum", types.ParseImageCategory)(dec, path, raw)
 }
 
+// readLocation reads the type Location.
+func readLocation(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.Location, bool) {
+	obj, ok := dec.openObject(path, raw, "Location", "Locations, Location class")
+	if !ok {
+		return types.Location{}, false
+	}
+
+	return build(obj, types.LocationFields{
+		CountryCode:        required(obj, "country_code", readCiString2),
+		PartyId:            required(obj, "party_id", readCiString3),
+		Id:                 required(obj, "id", readCiString36),
+		Publish:            required(obj, "publish", readBool),
+		PublishAllowedTo:   optionalList(obj, "publish_allowed_to", readPublishTokenType),
+		Name:               optional(obj, "name", readString255),
+		Address:            required(obj, "address", readString255),
+		City:               required(obj, "city", readString45),
+		PostalCode:         optional(obj, "postal_code", readString10),
+		State:              optional(obj, "state", readString45),
+		Country:            required(obj, "country", readString3),
+		Coordinates:        required(obj, "coordinates", readGeoLocation),
+		RelatedLocations:   optionalList(obj, "related_locations", readAdditionalGeoLocation),
+		ParkingType:        optional(obj, "parking_type", readParkingType),
+		Evses:              optionalList(obj, "evses", readEVSE),
+		ParkingPlaces:      optionalList(obj, "parking_places", readParking),
+		Directions:         optionalList(obj, "directions", readDisplayText),
+		Operator:           optional(obj, "operator", readBusinessDetails),
+		Suboperator:        optional(obj, "suboperator", readBusinessDetails),
+		Owner:              optional(obj, "owner", readBusinessDetails),
+		Facilities:         optionalList(obj, "facilities", readFacility),
+		TimeZone:           required(obj, "time_zone", readString255),
+		OpeningTimes:       optional(obj, "opening_times", readHours),
+		ChargingWhenClosed: optional(obj, "charging_when_closed", readBool),
+		Images:             optionalList(obj, "images", readImage),
+		EnergyMix:          optional(obj, "energy_mix", readEnergyMix),
+		HelpPhone:          optional(obj, "help_phone", readCiString25),
+		LastUpdated:        required(obj, "last_updated", readDateTime),
+	}, types.NewLocation)
+}
+
+// writeLocation writes the class Location.
+func writeLocation(buf []byte, value types.Location) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "country_code", value.CountryCode(), appendString)
+	writeRequired(obj, "party_id", value.PartyId(), appendString)
+	writeRequired(obj, "id", value.Id(), appendString)
+	writeRequired(obj, "publish", value.Publish(), appendBool)
+	writeOptionalList(obj, "publish_allowed_to", value.PublishAllowedTo(), writePublishTokenType)
+	writeOptional(obj, "name", value.Name(), appendString)
+	writeRequired(obj, "address", value.Address(), appendString)
+	writeRequired(obj, "city", value.City(), appendString)
+	writeOptional(obj, "postal_code", value.PostalCode(), appendString)
+	writeOptional(obj, "state", value.State(), appendString)
+	writeRequired(obj, "country", value.Country(), appendString)
+	writeRequired(obj, "coordinates", value.Coordinates(), writeGeoLocation)
+	writeOptionalList(obj, "related_locations", value.RelatedLocations(), writeAdditionalGeoLocation)
+	writeOptional(obj, "parking_type", value.ParkingType(), appendString)
+	writeOptionalList(obj, "evses", value.Evses(), writeEVSE)
+	writeOptionalList(obj, "parking_places", value.ParkingPlaces(), writeParking)
+	writeOptionalList(obj, "directions", value.Directions(), writeDisplayText)
+	writeOptional(obj, "operator", value.Operator(), writeBusinessDetails)
+	writeOptional(obj, "suboperator", value.Suboperator(), writeBusinessDetails)
+	writeOptional(obj, "owner", value.Owner(), writeBusinessDetails)
+	writeOptionalList(obj, "facilities", value.Facilities(), appendString)
+	writeRequired(obj, "time_zone", value.TimeZone(), appendString)
+	writeOptional(obj, "opening_times", value.OpeningTimes(), writeHours)
+	writeOptional(obj, "charging_when_closed", value.ChargingWhenClosed(), appendBool)
+	writeOptionalList(obj, "images", value.Images(), writeImage)
+	writeOptional(obj, "energy_mix", value.EnergyMix(), writeEnergyMix)
+	writeOptional(obj, "help_phone", value.HelpPhone(), appendString)
+	writeRequired(obj, "last_updated", value.LastUpdated(), appendString)
+
+	return obj.end()
+}
+
+// readParking reads the type Parking.
+func readParking(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.Parking, bool) {
+	obj, ok := dec.openObject(path, raw, "Parking", "Locations, Parking class")
+	if !ok {
+		return types.Parking{}, false
+	}
+
+	return build(obj, types.ParkingFields{
+		Id:                    required(obj, "id", readCiString36),
+		PhysicalReference:     optional(obj, "physical_reference", readString12),
+		VehicleTypes:          requiredList(obj, "vehicle_types", readVehicleType),
+		MaxVehicleWeight:      optional(obj, "max_vehicle_weight", readNumber),
+		MaxVehicleHeight:      optional(obj, "max_vehicle_height", readNumber),
+		MaxVehicleLength:      optional(obj, "max_vehicle_length", readNumber),
+		MaxVehicleWidth:       optional(obj, "max_vehicle_width", readNumber),
+		ParkingSpaceLength:    optional(obj, "parking_space_length", readNumber),
+		ParkingSpaceWidth:     optional(obj, "parking_space_width", readNumber),
+		DangerousGoodsAllowed: optional(obj, "dangerous_goods_allowed", readBool),
+		Direction:             optional(obj, "direction", readParkingDirection),
+		DriveThrough:          optional(obj, "drive_through", readBool),
+		RestrictedToType:      required(obj, "restricted_to_type", readBool),
+		ReservationRequired:   required(obj, "reservation_required", readBool),
+		TimeLimit:             optional(obj, "time_limit", readNumber),
+		Roofed:                optional(obj, "roofed", readBool),
+		Images:                optionalList(obj, "images", readImage),
+		Lighting:              optional(obj, "lighting", readBool),
+		RefrigerationOutlet:   optional(obj, "refrigeration_outlet", readBool),
+		Standards:             optionalList(obj, "standards", readCiString36),
+		ApdsReference:         optional(obj, "apds_reference", readCiString),
+	}, types.NewParking)
+}
+
+// writeParking writes the class Parking.
+func writeParking(buf []byte, value types.Parking) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "id", value.Id(), appendString)
+	writeOptional(obj, "physical_reference", value.PhysicalReference(), appendString)
+	writeRequiredList(obj, "vehicle_types", value.VehicleTypes(), appendString)
+	writeOptional(obj, "max_vehicle_weight", value.MaxVehicleWeight(), appendNumber)
+	writeOptional(obj, "max_vehicle_height", value.MaxVehicleHeight(), appendNumber)
+	writeOptional(obj, "max_vehicle_length", value.MaxVehicleLength(), appendNumber)
+	writeOptional(obj, "max_vehicle_width", value.MaxVehicleWidth(), appendNumber)
+	writeOptional(obj, "parking_space_length", value.ParkingSpaceLength(), appendNumber)
+	writeOptional(obj, "parking_space_width", value.ParkingSpaceWidth(), appendNumber)
+	writeOptional(obj, "dangerous_goods_allowed", value.DangerousGoodsAllowed(), appendBool)
+	writeOptional(obj, "direction", value.Direction(), appendString)
+	writeOptional(obj, "drive_through", value.DriveThrough(), appendBool)
+	writeRequired(obj, "restricted_to_type", value.RestrictedToType(), appendBool)
+	writeRequired(obj, "reservation_required", value.ReservationRequired(), appendBool)
+	writeOptional(obj, "time_limit", value.TimeLimit(), appendNumber)
+	writeOptional(obj, "roofed", value.Roofed(), appendBool)
+	writeOptionalList(obj, "images", value.Images(), writeImage)
+	writeOptional(obj, "lighting", value.Lighting(), appendBool)
+	writeOptional(obj, "refrigeration_outlet", value.RefrigerationOutlet(), appendBool)
+	writeOptionalList(obj, "standards", value.Standards(), appendString)
+	writeOptional(obj, "apds_reference", value.ApdsReference(), appendString)
+
+	return obj.end()
+}
+
+// readParkingDirection reads the type ParkingDirection.
+func readParkingDirection(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ParkingDirection, bool) {
+	return textOf("ParkingDirection", "Locations, ParkingDirection enum", types.ParseParkingDirection)(dec, path, raw)
+}
+
+// readParkingRestriction reads the type ParkingRestriction.
+func readParkingRestriction(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ParkingRestriction, bool) {
+	return textOf("ParkingRestriction", "Locations, ParkingRestriction OpenEnum", types.ParseParkingRestriction)(dec, path, raw)
+}
+
+// readParkingType reads the type ParkingType.
+func readParkingType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.ParkingType, bool) {
+	return textOf("ParkingType", "Locations, ParkingType OpenEnum", types.ParseParkingType)(dec, path, raw)
+}
+
+// readPowerType reads the type PowerType.
+func readPowerType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.PowerType, bool) {
+	return textOf("PowerType", "Locations, PowerType enum", types.ParsePowerType)(dec, path, raw)
+}
+
+// readPublishTokenType reads the type PublishTokenType.
+func readPublishTokenType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.PublishTokenType, bool) {
+	obj, ok := dec.openObject(path, raw, "PublishTokenType", "Locations, PublishTokenType class")
+	if !ok {
+		return types.PublishTokenType{}, false
+	}
+
+	return build(obj, types.PublishTokenTypeFields{
+		Uid:          optional(obj, "uid", readCiString36),
+		Type:         optional(obj, "type", readTokenType),
+		VisualNumber: optional(obj, "visual_number", readString64),
+		Issuer:       optional(obj, "issuer", readString64),
+		GroupId:      optional(obj, "group_id", readCiString36),
+	}, types.NewPublishTokenType)
+}
+
+// writePublishTokenType writes the class PublishTokenType.
+func writePublishTokenType(buf []byte, value types.PublishTokenType) []byte {
+	obj := startObject(buf)
+	writeOptional(obj, "uid", value.Uid(), appendString)
+	writeOptional(obj, "type", value.Type(), appendString)
+	writeOptional(obj, "visual_number", value.VisualNumber(), appendString)
+	writeOptional(obj, "issuer", value.Issuer(), appendString)
+	writeOptional(obj, "group_id", value.GroupId(), appendString)
+
+	return obj.end()
+}
+
+// readRegularHours reads the type RegularHours.
+func readRegularHours(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.RegularHours, bool) {
+	obj, ok := dec.openObject(path, raw, "RegularHours", "Locations, RegularHours class")
+	if !ok {
+		return types.RegularHours{}, false
+	}
+
+	return build(obj, types.RegularHoursFields{
+		Weekday:     required(obj, "weekday", readInt),
+		PeriodBegin: required(obj, "period_begin", readString5),
+		PeriodEnd:   required(obj, "period_end", readString5),
+	}, types.NewRegularHours)
+}
+
+// writeRegularHours writes the class RegularHours.
+func writeRegularHours(buf []byte, value types.RegularHours) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "weekday", value.Weekday(), appendInt)
+	writeRequired(obj, "period_begin", value.PeriodBegin(), appendString)
+	writeRequired(obj, "period_end", value.PeriodEnd(), appendString)
+
+	return obj.end()
+}
+
+// readStatus reads the type Status.
+func readStatus(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.Status, bool) {
+	return textOf("Status", "Locations, Status enum", types.ParseStatus)(dec, path, raw)
+}
+
+// readStatusSchedule reads the type StatusSchedule.
+func readStatusSchedule(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.StatusSchedule, bool) {
+	obj, ok := dec.openObject(path, raw, "StatusSchedule", "Locations, StatusSchedule class")
+	if !ok {
+		return types.StatusSchedule{}, false
+	}
+
+	return build(obj, types.StatusScheduleFields{
+		PeriodBegin: required(obj, "period_begin", readDateTime),
+		PeriodEnd:   optional(obj, "period_end", readDateTime),
+		Status:      required(obj, "status", readStatus),
+	}, types.NewStatusSchedule)
+}
+
+// writeStatusSchedule writes the class StatusSchedule.
+func writeStatusSchedule(buf []byte, value types.StatusSchedule) []byte {
+	obj := startObject(buf)
+	writeRequired(obj, "period_begin", value.PeriodBegin(), appendString)
+	writeOptional(obj, "period_end", value.PeriodEnd(), appendString)
+	writeRequired(obj, "status", value.Status(), appendString)
+
+	return obj.end()
+}
+
+// readString10 reads the type String10.
+func readString10(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String10, bool) {
+	return textOf("string(10)", "Types, string", types.NewString10)(dec, path, raw)
+}
+
 // readString100 reads the type String100.
 func readString100(
 	dec *decoder, path string, raw json.RawMessage,
@@ -87,9 +774,107 @@ func readString100(
 	return textOf("string(100)", "Types, string", types.NewString100)(dec, path, raw)
 }
 
+// readString11 reads the type String11.
+func readString11(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String11, bool) {
+	return textOf("string(11)", "Types, string", types.NewString11)(dec, path, raw)
+}
+
+// readString12 reads the type String12.
+func readString12(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String12, bool) {
+	return textOf("string(12)", "Types, string", types.NewString12)(dec, path, raw)
+}
+
+// readString16 reads the type String16.
+func readString16(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String16, bool) {
+	return textOf("string(16)", "Types, string", types.NewString16)(dec, path, raw)
+}
+
+// readString2 reads the type String2.
+func readString2(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String2, bool) {
+	return textOf("string(2)", "Types, string", types.NewString2)(dec, path, raw)
+}
+
+// readString255 reads the type String255.
+func readString255(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String255, bool) {
+	return textOf("string(255)", "Types, string", types.NewString255)(dec, path, raw)
+}
+
+// readString3 reads the type String3.
+func readString3(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String3, bool) {
+	return textOf("string(3)", "Types, string", types.NewString3)(dec, path, raw)
+}
+
+// readString4 reads the type String4.
+func readString4(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String4, bool) {
+	return textOf("string(4)", "Types, string", types.NewString4)(dec, path, raw)
+}
+
+// readString45 reads the type String45.
+func readString45(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String45, bool) {
+	return textOf("string(45)", "Types, string", types.NewString45)(dec, path, raw)
+}
+
+// readString5 reads the type String5.
+func readString5(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String5, bool) {
+	return textOf("string(5)", "Types, string", types.NewString5)(dec, path, raw)
+}
+
+// readString50 reads the type String50.
+func readString50(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String50, bool) {
+	return textOf("string(50)", "Types, string", types.NewString50)(dec, path, raw)
+}
+
+// readString512 reads the type String512.
+func readString512(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String512, bool) {
+	return textOf("string(512)", "Types, string", types.NewString512)(dec, path, raw)
+}
+
+// readString64 reads the type String64.
+func readString64(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.String64, bool) {
+	return textOf("string(64)", "Types, string", types.NewString64)(dec, path, raw)
+}
+
+// readTokenType reads the type TokenType.
+func readTokenType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.TokenType, bool) {
+	return textOf("TokenType", "Tokens, TokenType OpenEnum", types.ParseTokenType)(dec, path, raw)
+}
+
 // readURL reads the type URL.
 func readURL(
 	dec *decoder, path string, raw json.RawMessage,
 ) (types.URL, bool) {
 	return textOf("URL", "Types, URL", types.NewURL)(dec, path, raw)
+}
+
+// readVehicleType reads the type VehicleType.
+func readVehicleType(
+	dec *decoder, path string, raw json.RawMessage,
+) (types.VehicleType, bool) {
+	return textOf("VehicleType", "Locations, VehicleType OpenEnum", types.ParseVehicleType)(dec, path, raw)
 }

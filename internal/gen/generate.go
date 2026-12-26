@@ -27,7 +27,7 @@ func Classes(ctx context.Context) ([]byte, error) {
 
 // roots returns the names of the classes to generate.
 func roots() []string {
-	return []string{"BusinessDetails"}
+	return []string{"BusinessDetails", "Location"}
 }
 
 // generate returns the Go code for the classes in names. source is the folder

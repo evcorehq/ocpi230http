@@ -189,14 +189,8 @@ func readCredentialsRole(
 	details := required(obj, businessDetailsField, readBusinessDetails)
 
 	return build(obj, PartyFields{
-		CountryCode: required(
-			obj, countryCodeField,
-			textOf(countryCodeType, ciStringSection, types.NewCiString2),
-		),
-		PartyId: required(
-			obj, partyIdField,
-			textOf(partyIdType, ciStringSection, types.NewCiString3),
-		),
+		CountryCode: required(obj, countryCodeField, readCiString2),
+		PartyId:     required(obj, partyIdField, readCiString3),
 	}, func(fields PartyFields) (CredentialsRole, error) {
 		party, err := NewParty(fields)
 
