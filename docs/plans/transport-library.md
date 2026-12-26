@@ -222,9 +222,9 @@ hot paths of [the testing policy](https://github.com/evcorehq/ocpi-contract/blob
 | `BenchmarkLocationPage` | 100 of them, read | v0.2.0 |
 
 `ocpp21j`, with the same approach, reads 7 to 13 MB/s in its own benchmarks on
-a 2.1 GHz Xeon. At that speed a page of 100 Locations takes 20 to 35 ms. That
-is an estimate until task 11 measures it. If the page takes more than 50 ms on
-that kind of machine, the reader changes to one pass before v0.2.0.
+a 2.1 GHz Xeon. Task 11 measured this library on the same kind of machine: a
+page of 100 Locations takes 10 ms, or 19 MB/s. The limit was 50 ms, so the reader
+stays as it is.
 
 ## Constraints
 
@@ -272,7 +272,7 @@ Each task ends with `make check`, the godoc, `doc.go`, the README and a line in
 - [x] **10. Generator.** It reads the source with `go/doc` and writes the JSON
   code. `make generate` runs it, and a test checks that nothing changes. It
   replaces the two classes written by hand in task 9.
-- [ ] **11. Types chapter and Locations.** Run every Location example. Add the
+- [x] **11. Types chapter and Locations.** Run every Location example. Add the
   two benchmarks.
 
 ### Release v0.3.0: the other modules
