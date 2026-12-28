@@ -1,5 +1,8 @@
-// Command cmd writes classes_gen.go in the current folder. "make generate" runs
-// it.
+// Command cmd writes classes_gen.go in the current folder: the code that reads
+// and writes the JSON of the classes of ocpi230types. Package gen makes it.
+//
+// "make generate" runs it at the root of the module. Run it after an update of
+// ocpi230types in go.mod, and commit the result.
 package main
 
 import (
