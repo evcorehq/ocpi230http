@@ -8,6 +8,12 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Documentation
+
+- Each package below the root has a README. `make readmes` writes them from the
+  Go doc comments, and CI checks them.
+- The package page shows how to read the answer of a versions endpoint.
+
 ### Build System
 
 - Dependabot looks for new versions on the first day of every other month, at
