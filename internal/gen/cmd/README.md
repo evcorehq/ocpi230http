@@ -13,4 +13,4 @@ ocpi230types in go.mod, and commit the result.
 This package is part of [`ocpi230http`](../../../README.md).
 
 _This file comes from the Go source: change the package comment or the example,
-then run `pkgreadme`._
+then run `make readmes`._
