@@ -57,7 +57,7 @@ Not in this library:
   the core and the SDK;
 - the registration steps, the storage of tokens and the choice of a version:
   the core;
-- the `Evcore-*` headers: `ocpi-contract`;
+- the `Evcore-*` headers: `ocpicontract`;
 - OCPI 2.2.1 and 2.1.1: their own libraries.
 
 ## Approaches
@@ -212,7 +212,7 @@ to open.
 ## Speed
 
 Two paths run on every request or carry a lot of data, so they are the named
-hot paths of [the testing policy](https://github.com/evcorehq/ocpi-contract/blob/main/docs/testing.md):
+hot paths of [the testing policy](https://github.com/evcorehq/ocpicontract/blob/main/docs/testing.md):
 
 | Benchmark | Input | From |
 | --- | --- | --- |
