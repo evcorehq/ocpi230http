@@ -8,6 +8,12 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- A header or a parameter that is present twice without a value, such as
+  `?limit=&limit=`, gives `ErrInvalidValue`, as the documentation says. It gave
+  `ErrEmptyValue`.
+
 ### Documentation
 
 - `CONTRIBUTING.md` says when the module path needs the major version, such as

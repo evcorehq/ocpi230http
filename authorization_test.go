@@ -80,13 +80,19 @@ func TestParseAuthorization_RefusesOtherValues(t *testing.T) {
 		checkAuthorizationError(t, name, got, err)
 	}
 
-	twice := authorizationOf(written)
-	twice.Add(authorization, written)
+	for _, value := range []string{written, ""} {
+		twice := authorizationOf(value)
+		twice.Add(authorization, value)
 
-	got, err := ocpi230http.ParseAuthorization(twice)
-	checkAuthorizationError(t, "twice", got, err)
+		got, err := ocpi230http.ParseAuthorization(twice)
+		checkAuthorizationError(t, "twice", got, err)
 
-	got, err = ocpi230http.ParseAuthorization(http.Header{})
+		if !errors.Is(err, types.ErrInvalidValue) {
+			t.Errorf("twice: got %v, want ErrInvalidValue", err)
+		}
+	}
+
+	got, err := ocpi230http.ParseAuthorization(http.Header{})
 	checkAuthorizationError(t, "missing", got, err)
 
 	if !errors.Is(err, types.ErrEmptyValue) {

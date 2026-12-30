@@ -96,10 +96,17 @@ func TestParseMessageIDs_RefusesTwoValues(t *testing.T) {
 	})
 	header.Add(requestIdHeader, requestId)
 
-	_, err := ocpi230http.ParseMessageIDs(header)
-	if !errors.Is(err, types.ErrInvalidValue) ||
-		!slices.Equal(fieldsOf(err), []string{requestIdHeader}) {
-		t.Errorf("got %v, want ErrInvalidValue", err)
+	empty := headerOf(map[string]string{
+		requestIdHeader: "", correlationIdHeader: correlationId,
+	})
+	empty.Add(requestIdHeader, "")
+
+	for _, twice := range []http.Header{header, empty} {
+		_, err := ocpi230http.ParseMessageIDs(twice)
+		if !errors.Is(err, types.ErrInvalidValue) ||
+			!slices.Equal(fieldsOf(err), []string{requestIdHeader}) {
+			t.Errorf("%v: got %v, want ErrInvalidValue", twice, err)
+		}
 	}
 }
 
