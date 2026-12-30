@@ -8,6 +8,11 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Build System
+
+- By default, `make test-fuzz` runs each target for a number of inputs, not for
+  a time. With a time, Go can fail when no input failed.
+
 ## [v0.3.2] - 2026-12-30
 
 ### Bug Fixes
