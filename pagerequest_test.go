@@ -84,6 +84,7 @@ func TestParsePageRequest_ReportsEachBadParameter(t *testing.T) {
 		"offset=%2B1":                         {offsetName},
 		"limit=99999999999999999999":          {limitName},
 		"limit=1&limit=1":                     {limitName},
+		"limit=&limit=":                       {limitName},
 		"date_from=2016-01-01&date_to=today":  {"date_from", "date_to"},
 		"date_to=2016-01-01T00:00:00%2B00:00": {"date_to"},
 	} {

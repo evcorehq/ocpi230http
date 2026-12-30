@@ -143,7 +143,7 @@ func parseParameter[T any](
 
 	if len(values) > oneValue {
 		return nil, refused(
-			name, typeName, strings.Join(values, ""),
+			name, typeName, strings.Join(values, valueSeparator),
 			"the parameter must be present once", pageRequestSection,
 		)
 	}

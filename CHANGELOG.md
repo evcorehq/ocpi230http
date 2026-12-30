@@ -8,6 +8,12 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- A header or a parameter that is present twice without a value, such as
+  `?limit=&limit=`, gives `ErrInvalidValue`, as the documentation says. It gave
+  `ErrEmptyValue`.
+
 ### Build System
 
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the

@@ -39,7 +39,8 @@ func ParseAuthorization(header http.Header) (CredentialsToken, error) {
 	values := header.Values(authorizationHeader)
 	if len(values) > oneValue {
 		return CredentialsToken{}, refusedAuthorization(
-			strings.Join(values, ""), "the header must be present once",
+			strings.Join(values, valueSeparator),
+			"the header must be present once",
 		)
 	}
 
