@@ -53,7 +53,7 @@ type RequestFields struct {
 // the token.
 //
 // It returns an error that joins one [*types.ValidationError] for each fault: a
-// Request, a token or an ID that was never set, and those of the URL.
+// Request, a token, an ID or a party that was never set, and those of the URL.
 //
 // Spec: OCPI 2.3.0 Edition 2, Transport and format, Request format.
 func NewRequest(
@@ -159,20 +159,29 @@ func ReadRequest[R any](
 	return found, nil
 }
 
-// readBody returns the body of received, or nil if its method has none.
+// readBody returns the body of received, or nil if it or its method has none.
 func readBody(received *http.Request) (json.RawMessage, error) {
 	switch received.Method {
 	case http.MethodPost, http.MethodPut, http.MethodPatch:
+		return readAll(received.Body)
 	default:
 		return nil, nil
 	}
+}
 
-	body, err := io.ReadAll(received.Body)
+// readAll returns the text of body, or nil if body is nil. A server and a
+// client always set a body, but a message that a program creates can have none.
+func readAll(body io.Reader) ([]byte, error) {
+	if body == nil {
+		return nil, nil
+	}
+
+	text, err := io.ReadAll(body)
 	if err != nil {
 		return nil, fmt.Errorf("read the body: %w", err)
 	}
 
-	return body, nil
+	return text, nil
 }
 
 // checkQuery returns an error if query is not valid.

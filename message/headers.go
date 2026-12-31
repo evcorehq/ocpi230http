@@ -62,13 +62,30 @@ func (h Headers) Reply() Headers {
 	}
 }
 
-// check returns an error for each ID that was never set.
+// check returns an error for each ID and each party that was never set. A party
+// that is nil is left out, so it is valid.
 func (h Headers) check() error {
 	_, err := ocpi230http.NewMessageIDs(ocpi230http.MessageIDsFields{
 		RequestId: h.IDs.RequestId(), CorrelationId: h.IDs.CorrelationId(),
 	})
 
-	return err
+	return errors.Join(
+		err,
+		checkParty("OCPI-to", h.Routing.To),
+		checkParty("OCPI-from", h.Routing.From),
+	)
+}
+
+// checkParty returns an error if party, the party of the headers field, is not
+// nil and was never set.
+func checkParty(field string, party *ocpi230http.Party) error {
+	if party == nil || !party.Equal(ocpi230http.Party{}) {
+		return nil
+	}
+
+	return missing(
+		field, "Party", "Transport and format, Message Routing Headers",
+	)
 }
 
 // write sets the headers.

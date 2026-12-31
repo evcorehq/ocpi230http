@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -186,9 +185,9 @@ func successOf(
 //
 // It returns an error that joins one [*types.ValidationError] for each fault:
 // an HTTP status code that is not from 200 to 599 or that allows no body (204,
-// 205 and 304), an ID or a Location that was never set, a TotalCount or a Limit
-// below 0, and those of [ocpi230http.Response.JSON]. It then writes nothing. It
-// also returns the error of a writer that fails.
+// 205 and 304), an ID, a party or a Location that was never set, a TotalCount
+// or a Limit below 0, and those of [ocpi230http.Response.JSON]. It then writes
+// nothing. It also returns the error of a writer that fails.
 //
 // Spec: OCPI 2.3.0 Edition 2, Transport and format, Response format.
 func (r Response) Write(writer http.ResponseWriter) error {
@@ -311,9 +310,9 @@ func checkStatus(status int) error {
 //
 // Spec: OCPI 2.3.0 Edition 2, Transport and format, Response format.
 func ReadResponse(received *http.Response, sent Headers) (Response, error) {
-	text, err := io.ReadAll(received.Body)
+	text, err := readAll(received.Body)
 	if err != nil {
-		return Response{}, fmt.Errorf("read the body: %w", err)
+		return Response{}, err
 	}
 
 	headers, headersErr := ParseHeaders(received.Header)

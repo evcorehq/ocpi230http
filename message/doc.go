@@ -39,5 +39,7 @@
 // fault in a message is a *types.ValidationError, and all faults come back at
 // once. The error of a body that cannot be read, such as an
 // *http.MaxBytesError, comes alone, because without the body nothing else is
-// checked.
+// checked. ocpi230http.ErrUnknownRequest and ocpi230http.ErrMethodNotAllowed
+// come alone too: the module does not define the request, so its other faults
+// mean nothing.
 package message

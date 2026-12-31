@@ -356,6 +356,16 @@ func TestResponse_WriteRefusesAndWritesNothing(t *testing.T) {
 		t, sent.Write(httptest.NewRecorder()), types.ErrEmptyValue,
 		requestIdName, "X-Correlation-ID",
 	)
+
+	recorder := httptest.NewRecorder()
+	sent.Headers = newHeaders(t)
+	sent.Headers.Routing.From = &ocpi230http.Party{}
+
+	checkFields(t, sent.Write(recorder), types.ErrEmptyValue, "OCPI-from")
+
+	if len(recorder.Header()) != noItems {
+		t.Errorf("got %v, want no headers", recorder.Header())
+	}
 }
 
 // newReply returns an HTTP response with body and the headers of a reply.
@@ -397,6 +407,17 @@ var errReader = errors.New("the connection is closed")
 type brokenReader struct{}
 
 func (brokenReader) Read([]byte) (int, error) { return noItems, errReader }
+
+func TestReadResponse_ReportsANilBody(t *testing.T) {
+	t.Parallel()
+
+	var received http.Response
+
+	_, err := message.ReadResponse(&received, newHeaders(t))
+	if !errors.Is(err, ocpi230http.ErrInvalidJSON) {
+		t.Errorf("got %v, want %v", err, ocpi230http.ErrInvalidJSON)
+	}
+}
 
 func TestReadResponse_ReportsABodyWithAFault(t *testing.T) {
 	t.Parallel()

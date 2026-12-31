@@ -287,6 +287,15 @@ func TestNewRequest_NeedsATokenAndTheIDs(t *testing.T) {
 		"Authorization", "X-Request-ID", "X-Correlation-ID", "endpoint",
 	)
 
+	fields = newFields(t, server, call{
+		method: http.MethodGet, path: "", query: nil, body: nil,
+	})
+	fields.Headers.Routing = ocpi230http.Routing{
+		To: &ocpi230http.Party{}, From: &ocpi230http.Party{},
+	}
+	_, err = message.NewRequest(t.Context(), fields)
+	checkFields(t, err, types.ErrEmptyValue, "OCPI-to", "OCPI-from")
+
 	fields.Request = nil
 	_, err = message.NewRequest(t.Context(), fields)
 	checkFields(t, err, types.ErrEmptyValue, "request")
@@ -417,6 +426,18 @@ func TestReadRequest_WithoutABodyNeedsNoContentType(t *testing.T) {
 		if err != nil || len(got.Body()) != noItems {
 			t.Errorf("%s: got %v, %v", method, got, err)
 		}
+	}
+}
+
+func TestReadRequest_AcceptsANilBody(t *testing.T) {
+	t.Parallel()
+
+	received := newReceived(t, http.MethodPost, rootPath, nil)
+	received.Body = nil
+
+	got, err := message.ReadRequest(received, parse)
+	if err != nil || got.Body() != nil {
+		t.Errorf("got %v, %v, want a request without a body", got, err)
 	}
 }
 
