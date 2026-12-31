@@ -24,6 +24,7 @@ other module, and PATCH.
 | It will | It never does, and where that lives |
 | --- | --- |
 | Read and write the headers, the pagination, the response format and the status codes | Send or serve HTTP: the program that uses it |
+| Read and write the parts of a request that all modules share, in [request](request/README.md) |  |
 | Define Versions and Credentials | Define the objects of the other modules: [ocpi230types](https://github.com/evcorehq/ocpi230types) |
 | Read and write the JSON of every object, and apply a PATCH to it | Know the requests of one module: the library of that module, such as [ocpilocations](https://github.com/evcorehq/ocpilocations) |
 
