@@ -63,6 +63,16 @@ func (c call) URL(endpoint types.URL) (string, error) {
 	return address, nil
 }
 
+// readRequest reads received with parse, on an interface where a POST, a PUT
+// and a PATCH have a body.
+//
+//nolint:ireturn // A parser of a module returns an interface.
+func readRequest(received *http.Request) (message.Request, error) {
+	return message.ReadRequest(
+		received, parse, http.MethodPost, http.MethodPut, http.MethodPatch,
+	)
+}
+
 // parse returns the call, or one of the errors of a parser for some paths.
 //
 //nolint:ireturn // A parser of a module returns an interface.
@@ -174,7 +184,7 @@ func send(
 			func(_ http.ResponseWriter, received *http.Request) {
 				var err error
 
-				got, err = message.ReadRequest(received, parse)
+				got, err = readRequest(received)
 				if err != nil {
 					t.Error(err)
 				}
@@ -335,7 +345,7 @@ func TestReadRequest_RefusesAQueryThatIsNotValid(t *testing.T) {
 		received := newReceived(t, http.MethodGet, rootPath, nil)
 		received.URL.RawQuery = query
 
-		got, err := message.ReadRequest(received, parse)
+		got, err := readRequest(received)
 		if got != nil {
 			t.Errorf("%q: got %v, want no request", query, got)
 		}
@@ -353,7 +363,7 @@ func TestReadRequest_ReportsEachFault(t *testing.T) {
 	received.URL.RawQuery = "type=%zz"
 	received.Header.Set(contentType, "text/plain")
 
-	got, err := message.ReadRequest(received, parse)
+	got, err := readRequest(received)
 	if got != nil {
 		t.Errorf("got %v, want no request", got)
 	}
@@ -376,7 +386,7 @@ func TestReadRequest_ReportsAnUnknownRequestAlone(t *testing.T) {
 		received.URL.RawQuery = "type=%zz"
 		received.Header.Del(contentType)
 
-		_, err := message.ReadRequest(received, parse)
+		_, err := readRequest(received)
 		if !errors.Is(err, want) || types.ValidationErrors(err) != nil {
 			t.Errorf("got %v, want only %v", err, want)
 		}
@@ -399,7 +409,7 @@ func TestReadRequest_NeedsJSONAsTheContentType(t *testing.T) {
 		)
 		received.Header.Set(contentType, mediaType)
 
-		got, err := message.ReadRequest(received, parse)
+		got, err := readRequest(received)
 		if want != nil {
 			checkFields(t, err, want, contentType)
 		}
@@ -422,7 +432,7 @@ func TestReadRequest_WithoutABodyNeedsNoContentType(t *testing.T) {
 		received := newReceived(t, method, rootPath, strings.NewReader(body))
 		received.Header.Del(contentType)
 
-		got, err := message.ReadRequest(received, parse)
+		got, err := readRequest(received)
 		if err != nil || len(got.Body()) != noItems {
 			t.Errorf("%s: got %v, %v", method, got, err)
 		}
@@ -435,7 +445,7 @@ func TestReadRequest_AcceptsANilBody(t *testing.T) {
 	received := newReceived(t, http.MethodPost, rootPath, nil)
 	received.Body = nil
 
-	got, err := message.ReadRequest(received, parse)
+	got, err := readRequest(received)
 	if err != nil || got.Body() != nil {
 		t.Errorf("got %v, %v, want a request without a body", got, err)
 	}
@@ -453,11 +463,23 @@ func TestReadRequest_ReportsABodyThatIsTooLarge(t *testing.T) {
 		httptest.NewRecorder(), received.Body, limit,
 	)
 
-	got, err := message.ReadRequest(received, parse)
+	got, err := readRequest(received)
 
 	tooLarge, found := errors.AsType[*http.MaxBytesError](err)
 	if got != nil || !found || tooLarge.Limit != limit {
 		t.Errorf("got %v, %v", got, err)
+	}
+}
+
+func TestReadRequest_ReadsOnlyTheBodyOfABodyMethod(t *testing.T) {
+	t.Parallel()
+
+	body := strings.NewReader(jsonBody)
+	received := newReceived(t, http.MethodPost, rootPath, body)
+
+	got, err := message.ReadRequest(received, parse, http.MethodPut)
+	if err != nil || got.Body() != nil || body.Len() != len(jsonBody) {
+		t.Errorf("got %v, %v, with %d bytes left", got, err, body.Len())
 	}
 }
 

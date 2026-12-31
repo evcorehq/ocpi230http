@@ -74,6 +74,14 @@ func TestParsePageRequest_EachParameterIsOptional(t *testing.T) {
 	if query.Encode() != "" {
 		t.Errorf("got %s, want no parameter", query.Encode())
 	}
+
+	// request.URL needs the names, to refuse an endpoint URL that has one.
+	for name, values := range queryOf(t, allParameters) {
+		got, found := query[name]
+		if !found || len(got) == len(values) {
+			t.Errorf("%s: got %v, %v, want the name alone", name, got, found)
+		}
+	}
 }
 
 func TestParsePageRequest_ReportsEachBadParameter(t *testing.T) {

@@ -71,7 +71,9 @@ func ExampleReadRequest() {
 
 	handler := http.StripPrefix("/ocpi/2.3.0/tokens", http.HandlerFunc(
 		func(_ http.ResponseWriter, received *http.Request) {
-			request, err := message.ReadRequest(received, parse)
+			request, err := message.ReadRequest(
+				received, parse, http.MethodPost,
+			)
 			fmt.Println(request.path, err)
 		},
 	))

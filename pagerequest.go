@@ -184,13 +184,15 @@ func (p PageRequest) Offset() int { return p.fields.Offset }
 // Limit returns the parameter limit, or nil.
 func (p PageRequest) Limit() *int { return copyPointer(p.fields.Limit) }
 
-// Write sets the four parameters in query. It removes a parameter that is not
-// set, also an offset of 0, and keeps every other parameter.
+// Write sets the four parameters in query, and keeps every other parameter. A
+// parameter that is not set, also an offset of 0, gets its name without a
+// value: the URL does not have it then, and request.URL refuses an endpoint URL
+// that has it.
 func (p PageRequest) Write(query url.Values) {
 	for _, name := range []string{
 		dateFromParameter, dateToParameter, offsetParameter, limitParameter,
 	} {
-		query.Del(name)
+		query[name] = nil
 	}
 
 	if p.fields.DateFrom != nil {

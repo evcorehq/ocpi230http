@@ -31,7 +31,8 @@
 //
 // # For the library of a module
 //
-// [ReadRequest] reads the body and calls the parser of the module.
+// [ReadRequest] reads the body, if the method has one on that interface, and
+// calls the parser of the module.
 //
 // # Errors
 //

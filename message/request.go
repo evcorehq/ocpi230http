@@ -9,6 +9,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"slices"
 
 	"github.com/evcorehq/ocpi230http"
 	types "github.com/evcorehq/ocpi230types"
@@ -108,9 +109,11 @@ type Parser[R any] func(
 // it. The URL of received must hold only the part after the endpoint URL, which
 // [http.StripPrefix] gives.
 //
-// It reads the whole body of a POST, a PUT and a PATCH. Limit its size first,
-// with [http.MaxBytesReader]. If the body cannot be read, it returns only an
-// error that wraps that of the body, for example a [*http.MaxBytesError].
+// It reads the whole body if the method is one of bodyMethods: the methods that
+// have a body on this interface. Limit its size first, with
+// [http.MaxBytesReader]. If the body cannot be read, it returns only an error
+// that wraps that of the body, for example a [*http.MaxBytesError]. For another
+// method it does not read the body, and parse gets nil.
 //
 // If parse returns [ocpi230http.ErrUnknownRequest] or
 // [ocpi230http.ErrMethodNotAllowed], it returns only that error. Otherwise it
@@ -129,13 +132,19 @@ type Parser[R any] func(
 //
 //nolint:ireturn // The parser decides the type.
 func ReadRequest[R any](
-	received *http.Request, parse Parser[R],
+	received *http.Request, parse Parser[R], bodyMethods ...string,
 ) (R, error) {
 	var none R
 
-	body, err := readBody(received)
-	if err != nil {
-		return none, err
+	var body json.RawMessage
+
+	if slices.Contains(bodyMethods, received.Method) {
+		text, err := readAll(received.Body)
+		if err != nil {
+			return none, err
+		}
+
+		body = text
 	}
 
 	found, err := parse(
@@ -157,16 +166,6 @@ func ReadRequest[R any](
 	}
 
 	return found, nil
-}
-
-// readBody returns the body of received, or nil if it or its method has none.
-func readBody(received *http.Request) (json.RawMessage, error) {
-	switch received.Method {
-	case http.MethodPost, http.MethodPut, http.MethodPatch:
-		return readAll(received.Body)
-	default:
-		return nil, nil
-	}
 }
 
 // readAll returns the text of body, or nil if body is nil. A server and a
