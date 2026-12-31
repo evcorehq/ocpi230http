@@ -8,7 +8,8 @@ lists the tools you need, the commands to run and the rules of the project.
 
 `ocpi230http` reads and writes what OCPI 2.3.0 Edition 2 puts around and inside
 an HTTP message: the headers, the pagination, the response format, the status
-codes, the JSON of each object, Versions and Credentials. The
+codes, the JSON of each object, Versions and Credentials. The package `message`
+joins them into complete HTTP requests and responses. The
 [plan](docs/plans/transport-library.md) lists its decisions and its tasks.
 
 What belongs to another piece. Do not add it here:
