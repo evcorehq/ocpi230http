@@ -15,6 +15,15 @@ with the section names of Conventional Changelog. The project follows
   and also reads and writes the response header `Location`, which the CDRs
   module needs.
 
+### Build System
+
+- A new major version, such as `/v2`, no longer stops the API check of CI and
+  `make api-diff`. They read the old module path from the old commit.
+- `scripts/release.sh` and the Release workflow succeed when the other one
+  creates the GitHub release first.
+- The release notes keep a link whose label and definition differ in case.
+- `make pkgsite` runs in the foreground, so it shows why it cannot start.
+
 ## [v0.4.0] - 2026-12-31
 
 ### Features
