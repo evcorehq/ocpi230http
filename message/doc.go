@@ -27,7 +27,7 @@
 // its headers, and [Response.Write] writes it.
 //
 // [ReadResponse] reads a response. [ListIn] and [ObjectIn] return its data, or
-// [ErrNoSuccess].
+// [ErrNoSuccess]. For a response without data, call [Response.CheckSuccess].
 //
 // # For the library of a module
 //

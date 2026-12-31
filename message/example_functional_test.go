@@ -5,6 +5,7 @@ package message_test
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -170,4 +171,31 @@ func ExampleResponse_Write() {
 	fmt.Println(recorder.Code, recorder.Header().Get("X-Request-ID"), err)
 	// Output:
 	// 201 request-1 <nil>
+}
+
+// A CPO sent a PUT to an eMSP, which refuses it. The response has no data.
+func ExampleResponse_CheckSuccess() {
+	response := message.Response{
+		HTTPStatus: http.StatusOK,
+		Headers: message.Headers{
+			IDs:     ocpi230http.MessageIDs{},
+			Routing: ocpi230http.Routing{To: nil, From: nil},
+		},
+		Page: ocpi230http.PageResponse{
+			Next: nil, TotalCount: nil, Limit: nil,
+		},
+		Location: nil,
+		Body: ocpi230http.Response{
+			Data:          nil,
+			StatusCode:    ocpi230http.StatusCodeInvalidParameters,
+			StatusMessage: nil, Timestamp: types.DateTime{}, Unknown: nil,
+		},
+	}
+
+	err := response.CheckSuccess()
+	fmt.Println(errors.Is(err, message.ErrNoSuccess))
+	fmt.Println(err)
+	// Output:
+	// true
+	// the response does not report success: HTTP 200, OCPI 2001
 }

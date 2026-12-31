@@ -216,6 +216,25 @@ func (r Response) Write(writer http.ResponseWriter) error {
 	return nil
 }
 
+// CheckSuccess returns an error that wraps [ErrNoSuccess] if the response does
+// not report success. Use it for a response without data, such as the one to a
+// PUT: [ListIn] and [ObjectIn] call it for the others.
+//
+// Success is an HTTP status code 2xx with an OCPI status code 1xxx.
+//
+// Spec: OCPI 2.3.0 Edition 2, Status codes.
+func (r Response) CheckSuccess() error {
+	if r.HTTPStatus < firstStatus || r.HTTPStatus >= afterSuccess ||
+		!r.Body.StatusCode.IsSuccess() {
+		return fmt.Errorf(
+			"%w: HTTP %d, OCPI %s", ErrNoSuccess, r.HTTPStatus,
+			r.Body.StatusCode,
+		)
+	}
+
+	return nil
+}
+
 // checkLocation returns an error if the header Location has a URL that was
 // never set.
 func (r Response) checkLocation() error {
@@ -287,8 +306,8 @@ func checkStatus(status int) error {
 //   - a header Location that is not a [types.URL].
 //   - a Content-Type that is not "application/json".
 //
-// A response that reports an error is no error here. [ListIn] and [ObjectIn]
-// return [ErrNoSuccess] for it.
+// A response that reports an error is no error here. [ListIn], [ObjectIn]
+// and [Response.CheckSuccess] return [ErrNoSuccess] for it.
 //
 // Spec: OCPI 2.3.0 Edition 2, Transport and format, Response format.
 func ReadResponse(received *http.Response, sent Headers) (Response, error) {
@@ -356,7 +375,7 @@ func checkSameID(name, got, sent string) error {
 func ListIn[T ocpi230http.Object](
 	response Response,
 ) ([]ocpi230http.DecodedItem[T], error) {
-	err := response.checkSuccess()
+	err := response.CheckSuccess()
 	if err != nil {
 		return nil, err
 	}
@@ -375,7 +394,7 @@ func ListIn[T ocpi230http.Object](
 func ObjectIn[T ocpi230http.Object](
 	response Response,
 ) (ocpi230http.Decoded[T], error) {
-	err := response.checkSuccess()
+	err := response.CheckSuccess()
 	if err != nil {
 		return ocpi230http.Decoded[T]{}, err
 	}
@@ -387,17 +406,4 @@ func ObjectIn[T ocpi230http.Object](
 	}
 
 	return ocpi230http.Decode[T](response.Body.Data)
-}
-
-// checkSuccess returns an error if the response does not report success.
-func (r Response) checkSuccess() error {
-	if r.HTTPStatus < firstStatus || r.HTTPStatus >= afterSuccess ||
-		!r.Body.StatusCode.IsSuccess() {
-		return fmt.Errorf(
-			"%w: HTTP %d, OCPI %s", ErrNoSuccess, r.HTTPStatus,
-			r.Body.StatusCode,
-		)
-	}
-
-	return nil
 }

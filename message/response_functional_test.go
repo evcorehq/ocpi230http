@@ -249,6 +249,15 @@ func newAnswer(
 	}
 }
 
+// checkNoSuccess checks that err wraps ErrNoSuccess.
+func checkNoSuccess(t *testing.T, err error) {
+	t.Helper()
+
+	if !errors.Is(err, message.ErrNoSuccess) {
+		t.Errorf(wantFormat, err, message.ErrNoSuccess)
+	}
+}
+
 func TestResponse_HasNoObjectsWithoutSuccess(t *testing.T) {
 	t.Parallel()
 
@@ -264,9 +273,8 @@ func TestResponse_HasNoObjectsWithoutSuccess(t *testing.T) {
 		}
 
 		_, err = message.ObjectIn[types.Token](got)
-		if !errors.Is(err, message.ErrNoSuccess) {
-			t.Errorf(wantFormat, err, message.ErrNoSuccess)
-		}
+		checkNoSuccess(t, err)
+		checkNoSuccess(t, got.CheckSuccess())
 	}
 }
 
@@ -276,6 +284,11 @@ func TestResponse_WithoutData(t *testing.T) {
 	got := arrive(t, newAnswer(
 		t, http.StatusCreated, ocpi230http.StatusCodeSuccess,
 	))
+
+	err := got.CheckSuccess()
+	if err != nil {
+		t.Errorf("got %v, want success", err)
+	}
 
 	tokens, err := message.ListIn[types.Token](got)
 	if err != nil || len(tokens) != noItems {
