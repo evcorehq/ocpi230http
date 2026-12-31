@@ -72,11 +72,19 @@
 // and [types.EnergyMix] is not. A PATCH request holds only the fields that
 // change, so it is not an Object.
 //
+// # PATCH
+//
+// A [Patch] holds the fields of an object that change. [NewPatch] reads it, and
+// [Patch.Apply] puts it on the stored object and checks the result as a whole.
+// [Patchable] lists the classes.
+//
 // # Errors
 //
 // A function returns a [*types.ValidationError] of ocpi230types for a value
 // that breaks a rule. It names the header or the field, the rule and the
 // section of the spec. The error text gives the length of the refused value,
 // never the value. A body that is not valid JSON gives [ErrInvalidJSON],
-// because it needs another answer.
+// because it needs another answer. The libraries of the modules return
+// [ErrUnknownRequest] or [ErrMethodNotAllowed] for a path or a method that the
+// interface of their module does not define.
 package ocpi230http
