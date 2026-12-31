@@ -78,6 +78,11 @@
 // [Patch.Apply] puts it on the stored object and checks the result as a whole.
 // [Patchable] lists the classes.
 //
+// # Complete messages
+//
+// The package message joins these parts into complete HTTP requests and
+// responses.
+//
 // # For the library of a module
 //
 // The package request has the code that the libraries of the modules share,

@@ -29,12 +29,22 @@ P1 and P5).
 
 | # | Question | Decision | Reason |
 | --- | --- | --- | --- |
-| P1 | Does the library send or serve HTTP? | No. It turns headers and bytes into checked values and back. It uses `net/http` only for `http.Header` | The gateway, the core and the SDK each have their own client and server. `ocpp21j` has no network code either |
+| P1 | Does the library send or serve HTTP? | No. It turns headers and bytes into checked values and back. It uses `net/http` only for `http.Header`, except in the package `message`: see [Complete messages](#complete-messages) | The gateway, the core and the SDK each have their own client and server. `ocpp21j` has no network code either |
 | P2 | JSON fields that the spec does not name | Accept them, and return them next to the object with their path and value. Never write them | The spec forbids refusing them. The caller can store or log them. Dropping them in silence would hide data loss |
 | P3 | How the JSON code is made | A generator, committed in this repository. CI fails when its output is out of date. Version 0.1.0 needs only `BusinessDetails` and `Image`, so those are written by hand first | See [Approaches](#approaches) |
 | P4 | A list with some bad objects | Return the good objects, and one error for each bad one with its index | The spec: the client "should at least process the correct OCPI objects" |
 | P5 | The `Authorization` header | Write Base64, as the spec says. Read only Base64, but drop one line feed at the end of the decoded token | Both examples in the spec encode a line feed after the token. A token cannot contain one, so nothing is lost. Tokens without Base64 wait for M6 |
 | P6 | Generated code and the limit of 500 lines | Generated files do not count | The 55 classes make about 2,000 generated lines (an estimate). The reviewer reads the generator and its tests |
+
+### Complete messages
+
+Added on 2026-12-31. The library of a module reads and writes complete HTTP
+messages
+([ADR 0013](https://github.com/evcorehq/ocpi/blob/main/docs/adr/0013-two-repositories-per-module.md)).
+The headers, the media type and the response format around them are the same in
+each module. So the package `message` holds that code once. It uses the types
+`http.Request`, `http.Response` and `http.ResponseWriter`, and still opens no
+connection.
 
 ## Scope
 
