@@ -60,9 +60,8 @@ func (o Owner) Parameters() []Parameter {
 	}
 }
 
-// Match joins the errors of [Match] for the owner in the body of a
-//
-//	The section is the one that lists the parameters.
+// Match joins the errors of [Match] for the owner in the body of a request.
+// The section is the one that lists the parameters.
 func (o Owner) Match(section string, inBody Owner) error {
 	return errors.Join(
 		Match(
