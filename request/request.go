@@ -144,17 +144,17 @@ func refuseDots(segments []Parameter) error {
 // refuseRepeats returns an error for each parameter of query that endpointQuery
 // has too, in the order of their names.
 func refuseRepeats(endpointQuery string, query url.Values) error {
-	// A part that is not valid is left out, and the URL keeps it as it is.
-	existing, _ := url.ParseQuery(endpointQuery)
+	existing := firstValues(endpointQuery)
 
 	var errs []error
 
 	for _, name := range slices.Sorted(maps.Keys(query)) {
-		if existing.Has(name) {
+		value, found := existing[name]
+		if found {
 			errs = append(errs, &types.ValidationError{
 				Field:   name,
 				Type:    "query parameter",
-				Value:   existing.Get(name),
+				Value:   value,
 				Rule:    "the endpoint URL already has this parameter",
 				Section: urlSection,
 				Err:     types.ErrInvalidValue,
@@ -163,6 +163,31 @@ func refuseRepeats(endpointQuery string, query url.Values) error {
 	}
 
 	return errors.Join(errs...)
+}
+
+// firstValues returns the first value of each parameter of query. Unlike
+// [url.ParseQuery], it keeps a parameter with a value that is not valid, as it
+// is in query: a receiver can still read its name.
+func firstValues(query string) map[string]string {
+	values := make(map[string]string)
+
+	for part := range strings.SplitSeq(query, parameterAnd) {
+		escapedName, value, _ := strings.Cut(part, "=")
+
+		name, err := url.QueryUnescape(escapedName)
+		if _, found := values[name]; part == "" || err != nil || found {
+			continue
+		}
+
+		text, err := url.QueryUnescape(value)
+		if err == nil {
+			value = text
+		}
+
+		values[name] = value
+	}
+
+	return values
 }
 
 // Segments returns the segments of path, the escaped part of a URL after the
@@ -186,6 +211,8 @@ func Segments(path string) []string {
 //   - [types.ErrEmptyValue] if the segment is empty. An empty CiString is
 //     valid, but as a segment it names no object.
 //   - [types.ErrInvalidValue] if a "%" in the segment starts no escape.
+//   - [types.ErrInvalidValue] if the error of create holds no
+//     [*types.ValidationError].
 //
 //nolint:ireturn // T is a concrete type of ocpi230types.
 func Read[T any](
@@ -210,7 +237,7 @@ func Read[T any](
 
 	value, err := create(text)
 	if err != nil {
-		return zero, inField(segment.Name, err)
+		return zero, inField(segment, section, err)
 	}
 
 	return value, nil
@@ -223,7 +250,8 @@ func Read[T any](
 // It returns the errors of create with the name of the parameter as their
 // field. It also returns a [*types.ValidationError] that wraps:
 //   - [types.ErrEmptyValue] if the parameter is there without a value.
-//   - [types.ErrInvalidValue] if it is there more than once.
+//   - [types.ErrInvalidValue] if it is there more than once, or if the
+//     error of create holds no [*types.ValidationError].
 //
 //nolint:ireturn // T is a concrete type of ocpi230types.
 func ReadQuery[T any](
@@ -251,7 +279,7 @@ func ReadQuery[T any](
 
 	value, err := create(found.Value)
 	if err != nil {
-		return zero, inField(name, err)
+		return zero, inField(found, section, err)
 	}
 
 	return value, nil
@@ -301,7 +329,9 @@ func readText[T any](
 
 	value, err := create(text)
 	if err != nil {
-		return zero, inField(field.Name, err)
+		found.Value = text
+
+		return zero, inField(found, section, err)
 	}
 
 	return value, nil
@@ -349,15 +379,23 @@ func refused(parameter Parameter, rule, section string) error {
 	}
 }
 
-// inField returns err, the error for a single value, with field as the field of
-// each [*types.ValidationError]. It copies the errors, so err does not change.
-func inField(field string, err error) error {
+// inField returns err, the error for the value of parameter, with the name of
+// parameter as the field of each [*types.ValidationError]. It copies the
+// errors, so err does not change.
+//
+// An err without a [*types.ValidationError] gives a new one. It leaves err out,
+// because its text can hold the value.
+func inField(parameter Parameter, section string, err error) error {
 	found := types.ValidationErrors(err)
+	if len(found) == noValues {
+		return refused(parameter, "the value is not valid", section)
+	}
+
 	errs := make([]error, len(found))
 
 	for index, inner := range found {
 		moved := *inner
-		moved.Field = field
+		moved.Field = parameter.Name
 		errs[index] = &moved
 	}
 

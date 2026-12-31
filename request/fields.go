@@ -55,7 +55,7 @@ func MatchField[T Text[T]](
 	inURL T,
 	create func(value string) (T, error),
 ) error {
-	if field.Value == nil {
+	if field.Value == nil || string(field.Value) == null {
 		return nil
 	}
 

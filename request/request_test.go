@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/url"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -26,6 +27,7 @@ const (
 	locationId   = "LOC1"
 	evseUID      = "3256"
 	separator    = "/"
+	fifty        = "50"
 	oneSegment   = 1
 	firstSegment = 0
 	parent       = ".."
@@ -81,7 +83,7 @@ func checkFaults(t *testing.T, err, sentinel error, fields ...string) {
 func TestURL_JoinsTheParts(t *testing.T) {
 	t.Parallel()
 
-	page := url.Values{offsetName: {"50"}, limitName: {"100"}}
+	page := url.Values{offsetName: {fifty}, limitName: {"100"}}
 
 	for name, test := range map[string]struct {
 		endpoint string
@@ -161,7 +163,7 @@ func TestURL_RefusesAParameterThatTheEndpointHas(t *testing.T) {
 	t.Parallel()
 
 	query := url.Values{
-		limitName: {"50"}, offsetName: {"0"}, "date_to": {"now"},
+		limitName: {fifty}, offsetName: {"0"}, "date_to": {"now"},
 	}
 
 	_, err := request.URL(
@@ -169,6 +171,33 @@ func TestURL_RefusesAParameterThatTheEndpointHas(t *testing.T) {
 	)
 
 	checkFaults(t, err, types.ErrInvalidValue, limitName, offsetName)
+}
+
+func TestURL_RefusesARepeatOfAParameterThatIsNotValid(t *testing.T) {
+	t.Parallel()
+
+	for _, existing := range []string{
+		"limit=%zz", "%6Cimit=%zz", "limit=1;key=2", "limit",
+	} {
+		_, err := request.URL(
+			newURL(t, endpoint+"?"+existing), nil,
+			url.Values{limitName: {fifty}},
+		)
+		checkFaults(t, err, types.ErrInvalidValue, limitName)
+	}
+}
+
+func TestURL_KeepsAParameterThatIsNotValid(t *testing.T) {
+	t.Parallel()
+
+	const existing = endpoint + "?key=%zz&%zz=1"
+
+	got, err := request.URL(
+		newURL(t, existing), nil, url.Values{limitName: {fifty}},
+	)
+	if err != nil || got != existing+"&limit=50" {
+		t.Errorf("got %q, %v", got, err)
+	}
 }
 
 func TestURL_NeedsAnEndpoint(t *testing.T) {
@@ -226,6 +255,27 @@ func TestRead_NamesTheParameter(t *testing.T) {
 			section, idOf(segment), types.NewCiString36,
 		)
 		checkFaults(t, err, sentinel, locationName)
+	}
+}
+
+func TestRead_ReportsAnyErrorOfCreate(t *testing.T) {
+	t.Parallel()
+
+	const secret = "secret"
+
+	_, err := request.Read(section, idOf(secret), strconv.Atoi)
+	checkFaults(t, err, types.ErrInvalidValue, locationName)
+
+	_, queryErr := request.ReadQuery(
+		section, limitName, "int", url.Values{limitName: {secret}},
+		strconv.Atoi,
+	)
+	checkFaults(t, queryErr, types.ErrInvalidValue, limitName)
+
+	if text := errors.Join(err, queryErr).Error(); strings.Contains(
+		text, secret,
+	) {
+		t.Errorf("the error shows the value: %s", text)
 	}
 }
 

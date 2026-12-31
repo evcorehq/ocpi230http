@@ -122,6 +122,21 @@ func TestOwner_MatchFields(t *testing.T) {
 	}
 }
 
+func TestMatchField_DoesNotCheckAFieldWithoutAValue(t *testing.T) {
+	t.Parallel()
+
+	for _, value := range []json.RawMessage{nil, []byte("null")} {
+		err := request.MatchField(
+			ownerSection,
+			request.Field{Name: locationName, Type: idType, Value: value},
+			newId(t, locationId), types.NewCiString36,
+		)
+		if err != nil {
+			t.Errorf("%s: got %v", value, err)
+		}
+	}
+}
+
 func TestRefusedFields_NeedsAnObjectThatWasRefused(t *testing.T) {
 	t.Parallel()
 
