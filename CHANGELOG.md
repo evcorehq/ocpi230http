@@ -13,7 +13,8 @@ with the section names of Conventional Changelog. The project follows
 - The package `message` reads and writes complete HTTP requests and responses,
   for the libraries of all modules. It has the code that was in `ocpilocations`,
   and also reads and writes the response header `Location`, which the CDRs
-  module needs.
+  module needs. It reads the body of a request only for the methods that the
+  module names.
 
 ### Bug Fixes
 
