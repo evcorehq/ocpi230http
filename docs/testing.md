@@ -227,8 +227,9 @@ the same commands. Run `make check` before pushing.
   [plan](plans/transport-library.md) adds the others.
 - Fuzz targets: `FuzzAppendText`, `FuzzDecode`, `FuzzNewPatch`,
   `FuzzParseAuthorization`, `FuzzParseMessageIDs`, `FuzzParsePageRequest`,
-  `FuzzParsePageResponse`, `FuzzParseResponse` and `FuzzParseRouting`. Each
-  parser of a header, of a query or of a body owes one.
+  `FuzzParsePageResponse`, `FuzzParseResponse` and `FuzzParseRouting`, and
+  `FuzzRead`, `FuzzReadQuery`, `FuzzReadText` and `FuzzURL` in `request`. Each
+  parser of a header, of a path, of a query or of a body owes one.
 - Named hot paths: the reading of the `Authorization` header
   (`BenchmarkParseAuthorization`) and of a response (`BenchmarkResponse`), and
   the change of the status of an EVSE (`BenchmarkPatchApply`). The

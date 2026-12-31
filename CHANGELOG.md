@@ -10,6 +10,9 @@ with the section names of Conventional Changelog. The project follows
 
 ### Features
 
+- The package `request` has the code that the libraries of the modules share: the
+  URL of a request, its parameters, its owner, and the check of a body against
+  its URL. It comes from `ocpi230messages`.
 - `Patch` holds the fields that a PATCH request changes. `Apply` puts them on
   the stored Location, EVSE, Connector, Session or Token and checks the result
   as a whole. It comes from `ocpi230messages`.

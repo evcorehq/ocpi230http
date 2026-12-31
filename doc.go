@@ -78,6 +78,11 @@
 // [Patch.Apply] puts it on the stored object and checks the result as a whole.
 // [Patchable] lists the classes.
 //
+// # For the library of a module
+//
+// The package request has the code that the libraries of the modules share,
+// such as the URL of a request.
+//
 // # Errors
 //
 // A function returns a [*types.ValidationError] of ocpi230types for a value

@@ -65,6 +65,7 @@ linters:
       # The errors of the OCPI types libraries carry their own field
       # path. Wrapping them again would print the path twice.
       ignore-package-globs:
+        - github.com/evcorehq/ocpi230http/request
         - github.com/evcorehq/ocpi230types
         - github.com/evcorehq/ocpi221types
         - github.com/evcorehq/ocpi211types
