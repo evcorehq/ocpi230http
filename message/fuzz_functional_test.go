@@ -94,7 +94,7 @@ func FuzzReadRequest(f *testing.F) {
 		received.URL.RawQuery = query
 		received.Header.Set(contentType, mediaType)
 
-		got, err := message.ReadRequest(received, parse)
+		got, err := readRequest(received)
 		if err != nil {
 			if got != nil || types.ValidationErrors(err) == nil {
 				t.Errorf("got %v, %v, want no request", got, err)
@@ -109,7 +109,7 @@ func FuzzReadRequest(f *testing.F) {
 		again := newReceived(t, sent.Method, rootPath, sent.Body)
 		again.URL.RawQuery = sent.URL.RawQuery
 
-		repeated, err := message.ReadRequest(again, parse)
+		repeated, err := readRequest(again)
 		checkSame(t, repeated, err, got)
 	})
 }

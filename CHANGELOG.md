@@ -13,12 +13,19 @@ with the section names of Conventional Changelog. The project follows
 - The package `message` reads and writes complete HTTP requests and responses,
   for the libraries of all modules. It has the code that was in `ocpilocations`,
   and also reads and writes the response header `Location`, which the CDRs
-  module needs.
+  module needs. It reads the body of a request only for the methods that the
+  module names.
+
+### Bug Fixes
+
+- `PageRequest.Write` leaves the name of a parameter that is not set in the query,
+  without a value. So `request.URL` refuses an endpoint URL that has `offset`,
+  `limit`, `date_from` or `date_to`, also when the request does not set it.
 
 ### Documentation
 
-- The guides name the test levels that each command runs, the lint rules that are
-  off, and what a release needs.
+- The guides name the test levels that each command runs, the level of an
+  example, the lint rules that are off, and what a release needs.
 
 ### Build System
 
