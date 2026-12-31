@@ -18,14 +18,14 @@ connection: use it with any HTTP client or server.
 The [plan](docs/plans/transport-library.md) lists the work. [doc.go](doc.go)
 describes what exists today: the `Authorization` header, the
 message IDs, the routing headers, the status codes, the
-pagination, the response format, Versions, Credentials, and the JSON of
-every other module.
+pagination, the response format, Versions, Credentials, the JSON of every
+other module, and PATCH.
 
 | It will | It never does, and where that lives |
 | --- | --- |
 | Read and write the headers, the pagination, the response format and the status codes | Send or serve HTTP: the program that uses it |
 | Define Versions and Credentials | Define the objects of the other modules: [ocpi230types](https://github.com/evcorehq/ocpi230types) |
-| Read and write the JSON of every object | Know URLs, request parameters or PATCH: the 2.3.0 messages library |
+| Read and write the JSON of every object, and apply a PATCH to it | Know the requests of one module: the library of that module, such as [ocpilocations](https://github.com/evcorehq/ocpilocations) |
 
 The spec source is [ocpi/ocpi](https://github.com/ocpi/ocpi/tree/v2.3.0-ed2), at
 the tag `v2.3.0-ed2`.

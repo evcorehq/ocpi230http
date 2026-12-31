@@ -15,7 +15,8 @@ What belongs to another piece. Do not add it here:
 
 - The classes of the other modules, and their rules:
   [ocpi230types](https://github.com/evcorehq/ocpi230types).
-- Request parameters of one module, URLs and PATCH: the 2.3.0 messages library.
+- The requests and the responses of one module: the library of that module, such
+  as [ocpilocations](https://github.com/evcorehq/ocpilocations).
 - Clients, servers, TLS, retries and limits on the size of a body: the programs
   that use this library.
 - Registration, storage of tokens and the choice of a version: the core of the

@@ -8,6 +8,14 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- `Patch` holds the fields that a PATCH request changes. `Apply` puts them on
+  the stored Location, EVSE, Connector, Session or Token and checks the result
+  as a whole. It comes from `ocpi230messages`.
+- `ErrUnknownRequest` and `ErrMethodNotAllowed`, for a path or a method that the
+  interface of a module does not define. They come from `ocpi230messages`.
+
 ### Build System
 
 - By default, `make test-fuzz` runs each target for a number of inputs, not for

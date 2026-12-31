@@ -52,7 +52,10 @@ P1 and P5).
 
 Not in this library:
 
-- URLs, request parameters of one module, and PATCH: `ocpi230messages`;
+- the requests and the responses of one module: its library, such as
+  `ocpilocations`. The URL code that these libraries share, and PATCH, came here
+  on 2026-12-31
+  ([ADR 0013](https://github.com/evcorehq/ocpi/blob/main/docs/adr/0013-two-repositories-per-module.md));
 - clients, servers, TLS, retries, limits on the size of a body: the gateway,
   the core and the SDK;
 - the registration steps, the storage of tokens and the choice of a version:
